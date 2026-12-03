@@ -41,32 +41,36 @@
 <!-- ═══════════ I · HERO · Amanecer ═══════════ -->
 <section class="scene scene--hero" id="inicio" data-scene="hero" aria-labelledby="hero-title">
   <div class="stage">
-    <div class="hero__copy" style="--fade:1">
+    <div class="hero__copy">
       <p class="vert" aria-hidden="true">夜明け</p>
       <h1 id="hero-title" class="wordmark">Blanch<span>.cc</span></h1>
+      <span class="brush" aria-hidden="true"><span class="anchor anchor--brush" data-thread></span></span>
       <p class="hero__line">Nil Blanch · Desarrollo web y aplicaciones propias.</p>
-      <span class="anchor anchor--hero" data-thread></span>
-      <p class="hero__scroll">Desciende</p>
     </div>
+    <p class="hero__scroll">Desciende</p>
     <div class="plate" data-pan>
       <div class="layer" style="--y:-4"><img class="sky" src="assets/hero/h01-cielo.webp" alt="" fetchpriority="high"></div>
-      <div class="layer" style="--y:-30"><img class="sun" src="assets/hero/h02-sol.webp" alt=""></div>
-      <div class="layer" style="--y:-8;--x:6"><img class="full" src="assets/hero/h03-nubes-oro.webp" alt=""></div>
-      <div class="layer" style="--y:-2"><img class="full" src="assets/hero/h04-cordillera-lejana.webp" alt=""></div>
-      <div class="layer mist" style="--y:-5;--x:-4"><img class="full" src="assets/hero/h07-niebla.webp" alt=""></div>
-      <div class="layer" style="--y:4"><img class="full" src="assets/hero/h05-cordillera-media.webp" alt=""></div>
-      <div class="layer" style="--y:12"><img class="full" src="assets/hero/h06-valle-cercano.webp" alt=""></div>
-      <div class="layer" style="--y:14">
-        <div class="torii-slot"><img src="assets/hero/h08-torii.webp" alt=""><span class="anchor anchor--torii" data-thread></span></div>
+      <div class="layer" style="--y:-26"><img class="sun" src="assets/hero/h02-sol.webp" alt=""></div>
+      <div class="layer" style="--y:-10;--x:5"><img class="wide clouds" src="assets/hero/h03-nubes-oro.webp" alt=""></div>
+      <div class="layer mult" style="--y:-1"><img class="wide" style="--oy:-26%" src="assets/hero/h04-cordillera-lejana.webp" alt=""></div>
+      <div class="layer mist" style="--y:-4;--x:-4"><img class="full" style="--oy:-6%" src="assets/hero/h07-niebla.webp" alt=""></div>
+      <div class="layer" style="--y:5">
+        <img class="full" src="assets/hero/h05-cordillera-media.webp" alt="">
+        <span class="anchor" style="left:23.2%;top:69.5%" data-thread></span>
       </div>
+      <div class="layer" style="--y:22;--s:.08"><img class="full" style="--oy:18%" src="assets/hero/h06-valle-cercano.webp" alt=""></div>
       <div class="layer" style="--y:-40;--s:.5"><img class="branch" src="assets/hero/h09-rama-cerezo.webp" alt=""></div>
     </div>
-
   </div>
 </section>
 
 <!-- ═══════════ II · Introducción ═══════════ -->
-<section class="intro paper" id="quien" aria-labelledby="quien-title">
+<section class="intro" id="quien" aria-labelledby="quien-title">
+  <img class="intro__torn" src="assets/global/tx05-borde-rasgado.webp" alt="" aria-hidden="true">
+  <div class="intro__room" aria-hidden="true">
+    <img class="cover" src="assets/intro/i01-estancia-shoji.webp" alt="" loading="lazy">
+    <img class="cover intro__shadows" src="assets/intro/i02-sombras-shoji.webp" alt="" loading="lazy">
+  </div>
   <p class="intro__kanji" aria-hidden="true">縁</p>
   <div class="intro__text">
     <h2 id="quien-title">Nil Blanch</h2>
@@ -79,9 +83,9 @@
     <span class="anchor anchor--bottom" data-thread></span>
   </div>
   <figure class="intro__photo torn reveal">
-    <img src="assets/intro/i04-mesa-monitor.webp" alt="" loading="lazy">
-    <figcaption class="ph-tag">I04 · mesa y monitor apagado (placeholder)</figcaption>
+    <img src="assets/intro/i04-mesa-monitor.webp" alt="Mesa baja sobre tatami con teclado, monitor apagado y piedra de tinta" loading="lazy">
   </figure>
+  <img class="intro__suzuri" src="assets/intro/i03-suzuri-pincel.webp" alt="" aria-hidden="true" loading="lazy">
 </section>
 
 <!-- ═══════════ III · Oficio / Filosofía · La senda ═══════════ -->
@@ -89,6 +93,7 @@
   <div class="stage">
     <img class="cover bg-path" src="assets/filosofia/p01-senda-torii.webp" alt="" loading="lazy">
     <img class="cover mist" src="assets/filosofia/p04-niebla-bosque.webp" alt="" loading="lazy">
+    <img class="cover rays" src="assets/filosofia/p07-rayos-luz.webp" alt="" loading="lazy">
     <img class="cover bamboo bamboo--mid bamboo--l" src="assets/filosofia/p02-bambu-medio.webp" alt="" loading="lazy">
     <img class="cover bamboo bamboo--mid bamboo--r" src="assets/filosofia/p02-bambu-medio.webp" alt="" loading="lazy">
     <span class="anchor anchor--vp" data-thread></span>
@@ -114,6 +119,7 @@
       </li>
     </ol>
 
+    <img class="kitsune" src="assets/guardianes/k01-kitsune-piedra.webp" alt="" loading="lazy">
     <img class="cover bamboo bamboo--near bamboo--l" src="assets/filosofia/p03-bambu-cercano.webp" alt="" loading="lazy">
     <img class="cover bamboo bamboo--near bamboo--r" src="assets/filosofia/p03-bambu-cercano.webp" alt="" loading="lazy">
     <div class="path__exit"></div>
@@ -126,22 +132,22 @@
     <div class="plate" data-pan>
       <div class="layer"><img class="sky" src="assets/hero/h01-cielo.webp" alt=""></div>
       <div class="layer"><img class="sun" src="assets/hero/h02-sol.webp" alt=""></div>
-      <div class="layer"><img class="full" src="assets/hero/h04-cordillera-lejana.webp" alt=""></div>
+      <div class="layer mult"><img class="wide" style="--oy:-26%" src="assets/hero/h04-cordillera-lejana.webp" alt=""></div>
       <div class="layer"><img class="full" src="assets/hero/h05-cordillera-media.webp" alt=""></div>
-      <div class="layer"><img class="full" src="assets/hero/h06-valle-cercano.webp" alt=""></div>
-      <div class="layer"><div class="torii-slot"><img src="assets/hero/h08-torii.webp" alt=""></div></div>
+      <div class="layer"><img class="full" style="--oy:18%" src="assets/hero/h06-valle-cercano.webp" alt=""></div>
     </div>
     <div class="dusk"></div>
 
     <div class="plate plate--city" data-pan>
       <div class="layer"><img class="sky" src="assets/transicion/t01-cielo-noche.webp" alt="" loading="lazy"></div>
       <div class="layer"><img class="sun led" src="assets/transicion/t02-disco-led.webp" alt="" loading="lazy"></div>
-      <div class="layer" style="--y:-2"><img class="full" src="assets/transicion/t03-megaestructuras-lejanas.webp" alt="" loading="lazy"></div>
+      <div class="layer" style="--y:-2"><img class="full" style="--oy:-9%" src="assets/transicion/t03-megaestructuras-lejanas.webp" alt="" loading="lazy"></div>
       <div class="layer mist" style="--y:-3"><img class="full" src="assets/transicion/t09-smog-neon.webp" alt="" loading="lazy"></div>
-      <div class="layer" style="--y:3"><img class="full" src="assets/transicion/t04-ciudad-media.webp" alt="" loading="lazy"></div>
-      <div class="layer" style="--y:6"><img class="full" src="assets/transicion/t05-ciudad-cercana.webp" alt="" loading="lazy"></div>
-      <div class="layer" style="--y:7">
-        <div class="torii-slot"><img src="assets/transicion/t06-puerta-hormigon.webp" alt="" loading="lazy"><span class="anchor anchor--torii" data-thread="light"></span></div>
+      <div class="layer" style="--y:3"><img class="full" style="--oy:-10%" src="assets/transicion/t04-ciudad-media.webp" alt="" loading="lazy"></div>
+      <div class="layer" style="--y:6"><img class="full" style="--oy:11%" src="assets/transicion/t05-ciudad-cercana.webp" alt="" loading="lazy"></div>
+      <div class="layer" style="--y:6">
+        <img class="gate-slot" src="assets/transicion/t06-puerta-hormigon.webp" alt="" loading="lazy">
+        <span class="anchor" style="left:23.2%;top:70.5%" data-thread="light"></span>
       </div>
       <div class="layer" style="--y:-10;--s:.2"><img class="branch" src="assets/transicion/t07-cables-primer-plano.webp" alt="" loading="lazy"></div>
     </div>
@@ -154,6 +160,7 @@
 <section class="scene scene--alley" id="proyectos" data-scene="alley" data-steps="4" aria-labelledby="proyectos-title">
   <div class="stage">
     <img class="cover bg-alley" src="assets/proyectos/j01-callejon.webp" alt="" loading="lazy">
+    <div class="rain rain--far" aria-hidden="true"></div>
     <span class="anchor anchor--vp" data-thread="light"></span>
     <h2 id="proyectos-title" class="alley__title">Proyectos</h2>
 
@@ -191,14 +198,24 @@
       <ul class="tags"><li>WordPress</li><li>SEO</li><li>Experimentación</li></ul>
       <p class="pending pending--dark">Enlace pendiente</p>
     </article>
+    <div class="rain rain--near" aria-hidden="true"></div>
   </div>
 </section>
 
 <!-- ═══════════ VI · Contacto · La azotea ═══════════ -->
 <section class="scene scene--roof" id="contacto" data-scene="roof" aria-labelledby="contacto-title">
   <div class="stage">
-    <img class="cover" src="assets/contacto/c01-azotea.webp" alt="" loading="lazy">
-    <div class="roof__sunclip"><img class="roof__sun" src="assets/hero/h02-sol.webp" alt="" loading="lazy"></div>
+    <div class="plate plate--roof">
+      <div class="layer"><img class="sky" src="assets/transicion/t01-cielo-noche.webp" alt="" loading="lazy"></div>
+      <div class="layer roof__sun"><img class="sun" src="assets/hero/h02-sol.webp" alt="" loading="lazy"></div>
+      <div class="layer"><img class="full" style="--oy:-4%" src="assets/transicion/t03-megaestructuras-lejanas.webp" alt="" loading="lazy"></div>
+      <div class="layer mist"><img class="full" style="--oy:4%" src="assets/transicion/t09-smog-neon.webp" alt="" loading="lazy"></div>
+      <div class="layer"><img class="full" style="--oy:2%" src="assets/transicion/t04-ciudad-media.webp" alt="" loading="lazy"></div>
+      <div class="layer"><img class="full" style="--oy:20%" src="assets/transicion/t05-ciudad-cercana.webp" alt="" loading="lazy"></div>
+    </div>
+    <div class="parapet" aria-hidden="true"></div>
+    <img class="roof__kitsune" src="assets/guardianes/k02-kitsune-neon.webp" alt="" loading="lazy">
+    <div class="rain rain--near rain--soft" aria-hidden="true"></div>
     <div class="terminal">
       <div class="terminal__port" aria-hidden="true">
         <span class="anchor" data-thread="light"></span>
@@ -220,7 +237,7 @@
 </main>
 
 <footer class="footer">
-  <svg class="hanko" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="8"/><rect x="15" y="19" width="2" height="12"/></svg>
+  <span class="hanko" aria-hidden="true"></span>
   <p class="footer__name">Blanch.cc</p>
   <ul>
     <li><a href="https://blanch.cc/blog">Blog</a></li>

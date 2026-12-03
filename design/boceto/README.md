@@ -16,8 +16,9 @@ Hay que servirlo por HTTP: abriendo `index.html` directamente no cargan las más
 | `index.html` | Las 6 escenas + footer, con el contenido real del repo (proyectos, servicios, contacto). |
 | `css/boceto.css` | Tokens, escenas con `position: sticky`, capas, movimiento reducido. |
 | `js/boceto.js` | Motor único de scroll (`--p` por escena), hilo rojo, partículas, paneo móvil. |
-| `assets/` | **Placeholders** generados por código, con los mismos nombres que `BLANCH_ASSET_GENERATION.md` (en `.webp`). |
-| `tools/placeholders.py` | Regenera los placeholders (`python3 tools/placeholders.py`). |
+| `assets/` | Recursos definitivos procesados (pack 1) y placeholders para lo que falta, con los nombres de `BLANCH_ASSET_GENERATION.md`. |
+| `tools/process-assets.py` | Fase 5: procesa el pack del generador (quita fondos, máscaras, atlas de sprites, WebP). `python3 tools/process-assets.py RUTA_DEL_PACK` |
+| `tools/placeholders.py` | Genera placeholders para recursos que aún no han llegado. |
 
 ## Cómo se sustituyen los placeholders
 Cada archivo de `assets/` corresponde a un ID del inventario (`hero/h04-cordillera-lejana.webp` = H04). En la Fase 5 se convierten los PNG definitivos a WebP/AVIF con el mismo nombre y el boceto pasa a mostrarlos sin tocar código.

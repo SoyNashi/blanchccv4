@@ -43,7 +43,7 @@ function panPlates(s, p) {
   for (const plate of s.pans) {
     const w = plate.offsetWidth, over = w - vw;
     if (over <= 0 || vw > vh) { plate.style.setProperty("--pan", "0px"); continue; }
-    const focus = s.name === "hero" ? 0.62 - 0.34 * smooth(p) : 0.3; // del sol (64 %) al torii (27 %)
+    const focus = s.name === "hero" ? 0.6 - 0.37 * smooth(p) : 0.25; // del sol (61 %) al torii (23 %)
     const x = clamp((0.5 - focus) * w, -over / 2, over / 2);
     plate.style.setProperty("--pan", x.toFixed(1) + "px");
   }
@@ -126,7 +126,30 @@ function updateThread() {
 const cv = document.querySelector(".particles");
 const ctx = cv.getContext("2d");
 const lowPower = (navigator.hardwareConcurrency || 4) <= 4 || vw < 700;
-let dpr = 1, parts = [], mode = "", rainLevel = 0;
+let dpr = 1, parts = [], mode = "", rainLevel = 0, inkLevel = 0;
+
+// Atlas de sprites generados (pétalos H10, hojas P06, tinta→píxel T08)
+const atlases = {};
+function loadAtlas(key, base) {
+  fetch(base + ".json").then((r) => r.json()).then((meta) => {
+    const img = new Image();
+    img.onload = () => (atlases[key] = { img, frames: meta.frames });
+    img.src = base + ".webp";
+  }).catch(() => {});
+}
+if (!reduced) {
+  loadAtlas("petal", "assets/hero/h10-petalos-sprites");
+  loadAtlas("leaf", "assets/filosofia/p06-hojas-bambu-sprites");
+  loadAtlas("ink", "assets/transicion/t08-tinta-pixeles-sprites");
+}
+function sprite(key, frame, x, y, size, rot, alpha) {
+  const a = atlases[key]; if (!a) return false;
+  const [sx, sy, sw, sh] = a.frames[frame % a.frames.length];
+  const k = size / Math.max(sw, sh);
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.rotate(rot);
+  ctx.drawImage(a.img, sx, sy, sw, sh, -sw * k / 2, -sh * k / 2, sw * k, sh * k);
+  ctx.restore(); return true;
+}
 
 function resizeCanvas() {
   dpr = Math.min(devicePixelRatio || 1, 1.5);
@@ -136,26 +159,28 @@ resizeCanvas();
 
 function spawn(kind) {
   const r = Math.random;
-  if (kind === "petal") return { kind, x: r() * vw, y: -20 - r() * vh, s: 4 + r() * 5, vx: 0.3 + r() * 0.6, vy: 0.5 + r() * 0.7, a: r() * 6.28, va: (r() - 0.5) * 0.05 };
+  if (kind === "petal" || kind === "leaf") return { kind, x: r() * vw, y: -20 - r() * vh, s: kind === "leaf" ? 18 + r() * 22 : 10 + r() * 12, f: (r() * 12) | 0, vx: 0.3 + r() * 0.6, vy: 0.5 + r() * 0.7, a: r() * 6.28, va: (r() - 0.5) * 0.04 };
   if (kind === "rain") return { kind, x: r() * vw * 1.1, y: r() * vh - vh, l: 10 + r() * 22, v: 12 + r() * 10, o: 0.15 + r() * 0.35 };
-  return { kind, x: vw * (0.25 + r() * 0.5), y: vh * (0.5 + r() * 0.5), s: 2 + r() * 4, vy: -0.4 - r() * 0.9, o: 1, c: r() < 0.8 ? "#D0321E" : r() < 0.5 ? "#45F0E0" : "#0E0E10" };
+  return { kind, x: vw * (0.1 + r() * 0.8), y: vh * (0.55 + r() * 0.5), s: 14 + r() * 30, vy: -0.4 - r() * 0.9, o: 1, t: 0, a: r() * 6.28 };
 }
 
 function setMode(next) {
   if (next === mode) return;
   mode = next;
-  const n = { petals: lowPower ? 14 : 28, rain: lowPower ? 90 : 180, shift: lowPower ? 70 : 140 }[mode] || 0;
+  const n = { petals: lowPower ? 12 : 24, leaves: lowPower ? 8 : 16, rain: lowPower ? 50 : 90, shift: lowPower ? 60 : 120 }[mode] || 0;
   parts = [];
-  for (let i = 0; i < n; i++) parts.push(spawn(mode === "petals" ? "petal" : mode === "rain" ? "rain" : i % 2 ? "rain" : "pixel"));
+  const leafy = mode === "leaves";
+  for (let i = 0; i < n; i++) parts.push(spawn(mode === "petals" ? "petal" : leafy ? "leaf" : mode === "rain" ? "rain" : i % 3 ? "rain" : "pixel"));
 }
 
 function drawParticles() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, vw, vh);
   for (const q of parts) {
-    if (q.kind === "petal") {
+    if (q.kind === "petal" || q.kind === "leaf") {
       q.x += q.vx + Math.sin(q.y * 0.01) * 0.4; q.y += q.vy; q.a += q.va;
-      if (q.y > vh + 20 || q.x > vw + 20) Object.assign(q, spawn("petal"), { y: -20 });
+      if (q.y > vh + 40 || q.x > vw + 40) Object.assign(q, spawn(q.kind), { y: -40 });
+      if (sprite(q.kind, q.f, q.x, q.y, q.s, q.a, q.kind === "leaf" ? 0.8 : 0.95)) continue;
       ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.a);
       ctx.fillStyle = "rgba(236,214,212,.9)"; ctx.beginPath(); ctx.ellipse(0, 0, q.s, q.s * 0.55, 0, 0, 6.28); ctx.fill();
       ctx.fillStyle = "rgba(208,50,30,.5)"; ctx.beginPath(); ctx.ellipse(-q.s * 0.6, 0, q.s * 0.25, q.s * 0.2, 0, 0, 6.28); ctx.fill();
@@ -167,12 +192,15 @@ function drawParticles() {
       ctx.strokeStyle = `rgba(190,215,225,${(q.o * rainLevel).toFixed(3)})`; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - q.l * 0.14, q.y + q.l); ctx.stroke();
     } else {
-      // tinta → píxel: sube, se cuadra y se apaga
-      q.y += q.vy; q.o -= 0.004;
+      // tinta → píxel: sube y recorre los fotogramas de T08, de mancha orgánica a píxeles
+      q.y += q.vy; q.o -= 0.0035; q.t += 0.0035;
       if (q.o <= 0) Object.assign(q, spawn("pixel"));
-      ctx.globalAlpha = Math.max(0, q.o) * rainLevel; ctx.fillStyle = q.c;
-      ctx.fillRect(Math.round(q.x / 4) * 4, Math.round(q.y / 4) * 4, q.s, q.s);
-      ctx.globalAlpha = 1;
+      const alpha = Math.max(0, q.o) * inkLevel;
+      if (alpha < 0.01) continue;
+      if (!sprite("ink", Math.min(15, (q.t * 16) | 0), q.x, q.y, q.s, q.a, alpha)) {
+        ctx.globalAlpha = alpha; ctx.fillStyle = "#0E0E10";
+        ctx.fillRect(Math.round(q.x / 4) * 4, Math.round(q.y / 4) * 4, 4, 4); ctx.globalAlpha = 1;
+      }
     }
   }
 }
@@ -186,8 +214,13 @@ function frame() {
     const name = cur ? cur.name : "intro";
     document.body.dataset.mode = ["shift", "alley", "roof"].includes(name) && !(name === "shift" && cur.p < 0.3) ? "night" : "ink";
     if (!reduced) {
-      if (name === "hero" || name === "path") { setMode("petals"); rainLevel = 0; }
-      else if (name === "shift") { setMode("shift"); rainLevel = clamp((cur.p - 0.35) / 0.3); }
+      if (name === "hero") { setMode("petals"); rainLevel = 0; }
+      else if (name === "path") { setMode("leaves"); rainLevel = 0; }
+      else if (name === "shift") {
+        setMode("shift");
+        rainLevel = clamp((cur.p - 0.45) / 0.25);
+        inkLevel = clamp((cur.p - 0.15) / 0.15) * (1 - clamp((cur.p - 0.75) / 0.2));
+      }
       else if (name === "alley" || name === "roof") { setMode("rain"); rainLevel = name === "roof" ? 1 - cur.p * 0.7 : 1; }
       else setMode("none");
     }
