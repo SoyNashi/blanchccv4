@@ -25,7 +25,7 @@ Cada archivo de `assets/` corresponde a un ID del inventario (`hero/h04-cordille
 ## Pendiente (no se inventa)
 - Texto de presentación y de filosofía. La senda muestra por ahora los 4 servicios de `src/data/services.json`.
 - Enlaces de Bastet, Blau360 y BitZeta. GhostNet enlaza a su artículo del blog.
-- Fuentes: en el boceto se cargan desde jsDelivr (Fontsource); en la versión final irán autoalojadas.
+- Fuentes: en el boceto se cargan desde Google Fonts; en la versión final irán autoalojadas.
 
 ## Integración prevista
 El sitio actual es Next.js + OpenNext en Cloudflare Workers, con blog, RSS y base de datos. Lo razonable es conservar esa base para el blog y portar esta home como una ruta que use el mismo motor de scroll en JS nativo, sin Framer Motion en estas escenas. Se decide en la Fase 6.
