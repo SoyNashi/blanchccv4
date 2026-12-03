@@ -2,8 +2,9 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import HomeEngine from "./home-engine";
 import SiteNav from "./site-nav";
-import SiteFooter from "./site-footer";
 import type { Certification, Post, Project, SecondaryProject, Service } from "./types";
+
+// La home es solo la narrativa ilustrada. Servicios y formación viven en sus páginas / pie.
 
 const A = "/assets";
 
@@ -16,25 +17,18 @@ const PRINCIPLES: [string, string][] = [
   ["Tus datos, tus reglas", "Si puede vivir en tu servidor y bajo tu control, esa es la opción que prefiero."],
   ["Transparencia demostrable", "No basta con prometer privacidad: hay que explicar qué se guarda, dónde y por qué."],
 ];
-const SECURITY_SERVICE: Service = {
-  id: "security",
-  title: "Seguridad y privacidad digital",
-  description:
-    "Revisión de buenas prácticas para aplicaciones y webs: control de accesos, protección de datos, configuración segura, actualizaciones y reducción de superficies de exposición. Un enfoque práctico, sin vender auditorías ni certificaciones que no correspondan.",
-  tags: ["Seguridad web", "Privacidad", "Control de accesos", "Hardening básico"],
-  order: 5,
-};
 const PROJECT_URLS: Record<string, string> = {
   "2": "https://bastetproject.com",
   "1": "https://blau360.com",
   bitzeta: "https://bitzeta.xyz",
 };
 const PROJECT_POSTS: Record<string, string[]> = { ghostnet: ["13", "9", "10"], "2": ["7", "10"], "1": ["2", "6"] };
-const PROJECT_MEDIA: Record<string, { src: string; logo?: string; fit?: "cover" | "logo" }> = {
-  ghostnet: { src: `${A}/proyectos/j04-ghostnet.webp`, logo: `${A}/proyectos/logo-ghostnet.webp` },
-  "2": { src: `${A}/proyectos/real-bastet.webp` },
-  "1": { src: `${A}/proyectos/real-blau360.webp` },
-  bitzeta: { src: `${A}/proyectos/j08-tema-senal.webp`, logo: `${A}/proyectos/logo-bitzeta.webp` },
+// Ilustración de cada rótulo (arte generado para la web, no capturas)
+const PROJECT_ART: Record<string, string> = {
+  ghostnet: `${A}/proyectos/j04-ghostnet.webp`,
+  "2": `${A}/proyectos/j07-tema-sistemas.webp`,
+  "1": `${A}/proyectos/j05-tema-redes.webp`,
+  bitzeta: `${A}/proyectos/j08-tema-senal.webp`,
 };
 const SOCIAL = [
   ["correo", "nil@blanch.cc", "mailto:nil@blanch.cc"],
@@ -43,8 +37,6 @@ const SOCIAL = [
   ["reddit", "u/nilblanch", "https://reddit.com/u/nilblanch"],
 ];
 
-const dateShort = (d: string) =>
-  new Date(d).toLocaleDateString("es-ES", { month: "short", year: "numeric" });
 
 type Props = {
   projects: Project[];
@@ -54,12 +46,32 @@ type Props = {
   posts: Post[];
 };
 
-export default function BlanchHome({ projects, services, certifications, secondaryProjects, posts }: Props) {
+export default function BlanchHome({ projects, secondaryProjects, posts }: Props) {
   const published = posts.filter((p) => p.published);
-  const latest = published.slice(0, 3);
   const postById = (id: string) => published.find((p) => p.id === id);
-  const allServices = [...services, SECURITY_SERVICE];
   const steps = PRINCIPLES.length;
+  const firstSentence = (t: string) => (t.match(/^.*?[.!?](\s|$)/)?.[0] || t).trim();
+  type Sign = { key: string; art: string; kicker?: string; title: string; text?: string; tags?: string[];
+    list?: { label: string; href?: string }[]; link?: { href: string; label: string; external?: boolean } };
+  const signs: Sign[] = projects.map((p) => {
+    const post = (PROJECT_POSTS[p.id] || p.relatedPostIds || []).map(postById).find(Boolean);
+    const url = PROJECT_URLS[p.id];
+    return {
+      key: p.id,
+      art: PROJECT_ART[p.id] || `${A}/proyectos/j07-tema-sistemas.webp`,
+      kicker: p.status,
+      title: p.title,
+      text: firstSentence(p.description),
+      tags: p.tags || p.tech?.map((t) => t.value),
+      link: url ? { href: url, label: "Visitar sitio", external: true } : post ? { href: `/blog/${post.slug}`, label: "Leer el artículo" } : undefined,
+    };
+  });
+  const lastPost = published[0];
+  if (lastPost) signs.push({ key: "blog", art: `${A}/proyectos/j09-tema-escritura.webp`, kicker: `Blog · ${lastPost.category}`, title: lastPost.title,
+    text: firstSentence(lastPost.description), link: { href: "/blog", label: "Ver todas las ideas" } });
+  const archive = Object.values(secondaryProjects).flat();
+  if (archive.length) signs.push({ key: "archivo", art: `${A}/proyectos/j06-tema-seguridad.webp`, kicker: "Archivo", title: "Otros proyectos",
+    list: archive.map((a) => ({ label: a.name, href: a.link })) });
 
   return (
     <div className="bl" data-page="home">
@@ -70,7 +82,7 @@ export default function BlanchHome({ projects, services, certifications, seconda
 
       <main id="contenido">
         {/* ── I · Amanecer ───────────────────────────── */}
-        <section className="scene scene--hero" id="inicio" data-scene="hero" data-tone="ink" aria-labelledby="hero-title">
+        <section className="scene scene--hero" id="inicio" data-scene="hero" data-stops="0" data-tone="ink" aria-labelledby="hero-title">
           <div className="stage">
             <div className="plate" data-pan>
               <div className="layer" style={{ "--y": -4 } as CSSProperties}><img className="sky" src={`${A}/hero/h01-cielo.webp`} alt="" fetchPriority="high" /></div>
@@ -90,9 +102,7 @@ export default function BlanchHome({ projects, services, certifications, seconda
               <h1 id="hero-title" className="wordmark">Blanch<span>.cc</span></h1>
               <span className="brush" aria-hidden="true"><span className="anchor anchor--brush" data-thread="" /></span>
               <p className="hero__line">Nil Blanch · Webs con identidad. Tus datos, bajo tu control.</p>
-              <p className="hero__links"><a href="#proyectos">Ver proyectos</a><a href="#contacto">Hablemos</a></p>
             </div>
-            <p className="hero__scroll" aria-hidden="true">Desciende</p>
           </div>
         </section>
 
@@ -149,7 +159,7 @@ export default function BlanchHome({ projects, services, certifications, seconda
         </section>
 
         {/* ── IV · Mil años después ──────────────────── */}
-        <section className="scene scene--shift" data-scene="shift" data-keys="0,0.62,1" data-tone="night" aria-label="Transición: el mismo valle, mil años después">
+        <section className="scene scene--shift" data-scene="shift" data-stops="0.62" data-tone="night" aria-label="Transición: el mismo valle, mil años después">
           <div className="stage">
             <div className="plate" data-pan>
               <div className="layer"><img className="sky" src={`${A}/hero/h01-cielo.webp`} alt="" loading="lazy" /></div>
@@ -177,143 +187,38 @@ export default function BlanchHome({ projects, services, certifications, seconda
         </section>
 
         {/* ── V · El callejón (proyectos) ─────────────── */}
-        <section className="scene scene--alley" id="proyectos" data-scene="alley" data-steps={projects.length} data-key-at="0.6" data-tone="night" style={{ "--steps": projects.length } as CSSProperties} aria-labelledby="proyectos-title">
+        <section className="scene scene--alley" id="proyectos" data-scene="alley" data-steps={signs.length} data-key-at="0.68" data-lead="0" data-tone="night" style={{ "--steps": signs.length } as CSSProperties} aria-labelledby="proyectos-title">
           <div className="stage">
             <img className="cover bg-alley" src={`${A}/proyectos/j01-callejon.webp`} alt="" loading="lazy" decoding="async" />
-            <div className="rain rain--far" aria-hidden="true" />
-            <img className="lantern lantern--a" src={`${A}/proyectos/j11-linternas-1.webp`} alt="" loading="lazy" decoding="async" />
-            <img className="lantern lantern--b" src={`${A}/proyectos/j11-linternas-2.webp`} alt="" loading="lazy" decoding="async" />
-            <img className="lantern lantern--c" src={`${A}/proyectos/j11-linternas-3.webp`} alt="" loading="lazy" decoding="async" />
             <span className="anchor anchor--vp" data-thread="light" />
             <div className="alley__head">
               <h2 id="proyectos-title">En qué trabajo</h2>
               <p>Mi foco está en desarrollar proyectos propios, desde la idea hasta el producto. También estoy abierto a colaboraciones y a asumir proyectos externos cuando encajan.</p>
             </div>
-            {projects.map((project, i) => {
-              const media = PROJECT_MEDIA[project.id] || (project.image ? { src: project.image } : undefined);
-              const url = PROJECT_URLS[project.id];
-              const tags = project.tags || project.tech?.map((t) => t.value) || [];
-              const related = (PROJECT_POSTS[project.id] || project.relatedPostIds || []).map(postById).filter((p): p is Post => Boolean(p)).slice(0, 2);
-              return (
-                <article className={`sign${i === 0 ? " sign--main" : ""}`} key={project.id} style={{ "--i": i, "--side": i % 2 ? 1 : -1 } as CSSProperties}>
-                  {media && (
-                    <div className={`sign__media${media.logo ? " sign__media--logo" : ""}`}>
-                      <img src={media.src} alt={media.logo ? "" : `Captura de ${project.title}`} loading="lazy" decoding="async" />
-                      {media.logo && <img className="sign__logo" src={media.logo} alt={`Logotipo de ${project.title}`} loading="lazy" decoding="async" />}
-                    </div>
-                  )}
-                  {project.status && <p className="sign__status">{project.status}</p>}
-                  <h3>{project.title}</h3>
-                  <p className="sign__desc">{project.description}</p>
-                  {tags.length > 0 && <ul className="tags">{tags.slice(0, 5).map((t) => <li key={t}>{t}</li>)}</ul>}
-                  <div className="sign__links">
-                    {url && <a href={url} target="_blank" rel="noreferrer">Visitar sitio ↗</a>}
-                    {related.map((p) => <Link key={p.id} href={`/blog/${p.slug}`}>{p.title}</Link>)}
-                  </div>
-                </article>
-              );
-            })}
+            {signs.map((sg, i) => (
+              <article className={`sign${i === 0 ? " sign--main" : ""}`} key={sg.key} style={{ "--i": i, "--side": i % 2 ? 1 : -1 } as CSSProperties}>
+                <div className="sign__media"><img src={sg.art} alt="" loading="lazy" decoding="async" /></div>
+                {sg.kicker && <p className="sign__status">{sg.kicker}</p>}
+                <h3>{sg.title}</h3>
+                {sg.text && <p className="sign__desc">{sg.text}</p>}
+                {sg.list && (
+                  <ul className="sign__list">
+                    {sg.list.map((l) => <li key={l.label}>{l.href ? <a href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a> : l.label}</li>)}
+                  </ul>
+                )}
+                {sg.tags && sg.tags.length > 0 && <ul className="tags">{sg.tags.slice(0, 4).map((t) => <li key={t}>{t}</li>)}</ul>}
+                {sg.link && (sg.link.external
+                  ? <a className="sign__link" href={sg.link.href} target="_blank" rel="noreferrer">{sg.link.label} ↗</a>
+                  : <Link className="sign__link" href={sg.link.href}>{sg.link.label} →</Link>)}
+              </article>
+            ))}
             <img className="cover alley__frame" src={`${A}/proyectos/j02-callejon-marco.webp`} alt="" loading="lazy" decoding="async" />
             <div className="rain rain--near" aria-hidden="true" />
           </div>
         </section>
 
-        {/* ── Archivo (otros proyectos) ───────────────── */}
-        {Object.keys(secondaryProjects).length > 0 && (
-          <section className="district district--archive" id="otros-proyectos" data-tone="night" aria-labelledby="archivo-title">
-            <img className="district__bg" src={`${A}/proyectos/j03-vapor.webp`} alt="" loading="lazy" decoding="async" />
-            <span className="anchor anchor--right" data-thread="light" />
-          <div className="district__inner" data-reveal="">
-              <p className="label">Archivo · más trabajos</p>
-              <h2 id="archivo-title">Otros proyectos</h2>
-              <div className="archive">
-                {Object.entries(secondaryProjects).map(([category, items]) => (
-                  <details className="fold" key={category}>
-                    <summary><span>{category}</span><span className="fold__count">{items.length} proyectos</span></summary>
-                    <div className="archive__list">
-                      {items.map((item) => (
-                        <article className="archive__item" key={item.id + item.name}>
-                          <h3>{item.name}</h3>
-                          {item.description && <p>{item.description}</p>}
-                          {item.details && <p className="muted">{item.details}</p>}
-                          {item.tech && item.tech.length > 0 && <ul className="tags">{item.tech.map((t) => <li key={t}>{t}</li>)}</ul>}
-                          <div className="archive__links">
-                            {item.link && <a href={item.link} target="_blank" rel="noreferrer">Visitar ↗</a>}
-                            {(item.relatedPostIds || []).map((id) => {
-                              const p = postById(id);
-                              return p ? <Link key={id} href={`/blog/${p.slug}`}>Leer: {p.title}</Link> : null;
-                            })}
-                          </div>
-                        </article>
-                      ))}
-                    </div>
-                  </details>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* ── Qué hago ───────────────────────────────── */}
-        <section className="district district--services" id="hago" data-tone="night" aria-labelledby="hago-title">
-          <img className="district__bg" src={`${A}/proyectos/j05-tema-redes.webp`} alt="" loading="lazy" decoding="async" />
-          <span className="anchor anchor--right" data-thread="light" />
-          <div className="district__inner" data-reveal="">
-            <p className="label">Servicios · lo que puedo construir</p>
-            <h2 id="hago-title">Qué hago</h2>
-            <p className="district__intro">Principalmente dedico mi tiempo a mis propios proyectos. Aun así, estoy abierto a colaborar y a desarrollar soluciones para otras personas o equipos. Me muevo sobre todo entre desarrollo web, aplicaciones, automatización, infraestructura y buenas prácticas de seguridad.</p>
-            <div className="folds">
-              {allServices.map((s, i) => (
-                <details className="fold" key={s.id} open={i === 0}>
-                  <summary><span>{s.title}</span><span className="fold__icon" aria-hidden="true" /></summary>
-                  <div className="fold__body">
-                    <p>{s.description}</p>
-                    {s.tags && <ul className="tags">{s.tags.map((t) => <li key={t}>{t}</li>)}</ul>}
-                  </div>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Formación ──────────────────────────────── */}
-        <section className="district district--training" id="formacion" data-tone="night" aria-labelledby="formacion-title">
-          <img className="district__bg" src={`${A}/proyectos/j06-tema-seguridad.webp`} alt="" loading="lazy" decoding="async" />
-          <span className="anchor anchor--left" data-thread="light" />
-          <div className="district__inner" data-reveal="">
-            <p className="label">Aprendizaje</p>
-            <h2 id="formacion-title">Formación</h2>
-            <ul className="certs">
-              {certifications.map((c) => (
-                <li key={c.id}><span className="hanko-mini" aria-hidden="true" /><b>{c.issuer || "Formación"}</b><span className="certs__name">{c.name}</span><span className="certs__date">{c.date}</span></li>
-              ))}
-            </ul>
-            <Link className="more" href="/certifications">Ver todas las certificaciones →</Link>
-          </div>
-        </section>
-
-        {/* ── Últimas ideas (blog) ───────────────────── */}
-        <section className="district district--ideas" id="ideas" data-tone="night" aria-labelledby="ideas-title">
-          <img className="district__bg" src={`${A}/proyectos/j09-tema-escritura.webp`} alt="" loading="lazy" decoding="async" />
-          <span className="anchor anchor--right" data-thread="light" />
-          <div className="district__inner" data-reveal="">
-            <p className="label">Blog</p>
-            <h2 id="ideas-title">Últimas ideas</h2>
-            <div className="ideas">
-              {latest.map((p) => (
-                <Link className="idea" key={p.id} href={`/blog/${p.slug}`}>
-                  <span className="idea__meta">{dateShort(p.createdAt)} · {p.category}</span>
-                  <h3>{p.title}</h3>
-                  <p>{p.description}</p>
-                </Link>
-              ))}
-            </div>
-            <Link className="more" href="/blog">Ver todo el blog →</Link>
-          </div>
-        </section>
-
         {/* ── VI · La azotea (contacto) ──────────────── */}
-        <section className="scene scene--roof" id="contacto" data-scene="roof" data-keys="0,1" data-tone="night" aria-labelledby="contacto-title">
+        <section className="scene scene--roof" id="contacto" data-scene="roof" data-stops="1" data-tone="night" aria-labelledby="contacto-title">
           <div className="stage">
             <div className="roof">
               <img className="roof__bg" src={`${A}/contacto/c01-azotea.webp`} alt="" loading="lazy" decoding="async" />
@@ -335,11 +240,20 @@ export default function BlanchHome({ projects, services, certifications, seconda
               </dl>
               <p className="terminal__cursor" aria-hidden="true">_</p>
             </div>
+            <footer className="roof__foot">
+              <span className="hanko hanko--sm" aria-hidden="true" />
+              <span>© {new Date().getFullYear()} Nil Blanch</span>
+              <nav aria-label="Enlaces del pie">
+                <Link href="/blog">Blog</Link>
+                <Link href="/certifications">Formación</Link>
+                <a href="/rss.xml">RSS</a>
+                <a href="https://github.com/SoyNashi" target="_blank" rel="noreferrer">GitHub</a>
+              </nav>
+            </footer>
           </div>
         </section>
       </main>
 
-      <SiteFooter />
       <HomeEngine />
     </div>
   );

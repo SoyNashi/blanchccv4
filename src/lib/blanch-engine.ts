@@ -1,8 +1,8 @@
 // Motor de scroll de Blanch.cc
 // Un listener pasivo + un requestAnimationFrame. Cada escena fija (sticky) recibe --p (0–1)
 // y el CSS decide cómo se mueve cada capa. Además:
-//  · asentado por puntos clave: al soltar el scroll dentro de una escena, avanza al
-//    siguiente punto en la dirección del gesto (sin quedarse a medias);
+//  · navegación por paradas: cada gesto (rueda, trackpad, deslizar, teclado) reproduce
+//    la animación completa y aterriza en la siguiente parada; nunca se queda a medias;
 //  · hilo rojo continuo dibujado en coordenadas de pantalla;
 //  · partículas con sprites reales que entran y salen sin cortes;
 //  · tono de la navegación (tinta / noche) según la sección visible.
@@ -15,6 +15,7 @@ type Scene = {
   items: HTMLElement[];
   pans: HTMLElement[];
   keys: number[];
+  stops: number[];
   top: number;
   range: number;
   p: number;
@@ -54,21 +55,24 @@ export function startEngine(): () => void {
       items: Array.from(el.querySelectorAll<HTMLElement>(".gate, .sign")),
       pans: Array.from(el.querySelectorAll<HTMLElement>("[data-pan]")),
       keys: [],
+      stops: [],
       top: 0,
       range: 0,
       p: -1,
     };
   });
-  // tramo de scroll de cada puerta / rótulo: l = p·n − i·STEP + LEAD
-  const STEP = 0.92, LEAD = 0.15;
+  // tramo de scroll de cada puerta / rótulo: l = p·n − i·STEP + lead
+  const STEP = 0.92;
+  const leadOf = (s: Scene) => Number(s.el.dataset.lead ?? 0.15);
   for (const s of scenes) {
     if (s.steps) {
       const k = [0];
-      for (let i = 0; i < s.steps; i++) k.push(clamp((s.keyAt + i * STEP - LEAD) / s.steps, 0, 1));
-      // sin punto final: tras la última puerta / rótulo el scroll queda libre para salir
+      for (let i = 0; i < s.steps; i++) k.push(clamp((s.keyAt + i * STEP - leadOf(s)) / s.steps, 0, 1));
       s.keys = Array.from(new Set(k.map((v) => +v.toFixed(4)))).sort((a, b) => a - b);
+      s.stops = s.keys;
     } else {
-      s.keys = (s.el.dataset.keys || "0,1").split(",").map(Number);
+      s.stops = (s.el.dataset.stops || "0").split(",").map(Number);
+      s.keys = s.stops;
     }
   }
   const tones = Array.from(document.querySelectorAll<HTMLElement>("[data-tone]")).filter((el) => !el.classList.contains("nav"));
@@ -83,6 +87,7 @@ export function startEngine(): () => void {
       s.range = Math.max(0, r.height - vh);
       s.p = -1;
     }
+    buildStops();
     resizeCanvas();
     dirty = true;
   }
@@ -117,14 +122,14 @@ export function startEngine(): () => void {
 
   function shift(s: Scene, p: number) {
     s.el.style.setProperty("--d", clamp(p * 2.2, 0, 0.85).toFixed(3));        // crepúsculo
-    s.el.style.setProperty("--m", smooth(clamp((p - 0.18) / 0.5)).toFixed(4)); // la tinta sube
-    s.el.style.setProperty("--c", (clamp((p - 0.5) / 0.14) * (1 - clamp((p - 0.9) / 0.1))).toFixed(3));
+    s.el.style.setProperty("--m", smooth(clamp((p - 0.15) / 0.45)).toFixed(4)); // la tinta sube
+    s.el.style.setProperty("--c", (clamp((p - 0.48) / 0.12) * (1 - clamp((p - 0.9) / 0.1))).toFixed(3));
   }
 
   function steps(s: Scene, p: number) {
     const n = s.steps;
     s.items.forEach((el, i) => {
-      const l = clamp(p * n - i * STEP + LEAD, 0, 1.2);
+      const l = clamp(p * n - i * STEP + leadOf(s), 0, 1.2);
       if (el.classList.contains("gate")) {
         const k = 0.06 * Math.pow(40, l);                  // crece y pasa por encima de la cámara
         const o = clamp(l * 6) * (1 - clamp((l - 0.9) / 0.18));
@@ -156,47 +161,152 @@ export function startEngine(): () => void {
     });
   }
 
-  // ── Asentado por puntos clave ─────────────────────────
-  let lastY = window.scrollY;
-  let dir = 0;
+  // ── Navegación por paradas ────────────────────────────
+  // Paradas = estados completos: cada puerta / rótulo legible, el título de cada escena,
+  // cada pantalla de las secciones de texto y el pie. Entre parada y parada la animación
+  // se reproduce entera y el scroll nunca se queda a medias.
+  let stops: number[] = [];
+  let anim: { from: number; to: number; start: number; dur: number } | null = null;
+  let animEnd = 0;
+  let lastWheel = 0;
+  let lastDelta = 0;
+  let touchY = 0;
+  let touchX = 0;
   let idle = 0;
-  let touching = false;
-  let settling = false;
+  const off = () => reduced || root.dataset.settle === "off";
+  const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 
-  function settle() {
-    if (reduced || touching || root.dataset.settle === "off") return;
+  function buildStops() {
     const y = window.scrollY;
-    const s = scenes.find((sc) => sc.range > 0 && y > sc.top + 1 && y < sc.top + sc.range - 1);
-    if (!s) { settling = false; return; }
-    const p = (y - s.top) / s.range;
-    if (p > s.keys[s.keys.length - 1]) { settling = false; return; }
-    let i = 0;
-    while (i < s.keys.length - 2 && p >= s.keys[i + 1]) i++;
-    const k0 = s.keys[i], k1 = s.keys[i + 1];
-    const frac = (p - k0) / (k1 - k0 || 1);
-    const target = settling ? (frac < 0.5 ? k0 : k1)
-      : dir > 0 ? (frac > 0.1 ? k1 : k0)
-      : dir < 0 ? (frac < 0.9 ? k0 : k1)
-      : (frac < 0.5 ? k0 : k1);
-    const ty = Math.round(s.top + target * s.range);
-    if (Math.abs(ty - y) < 3) { settling = false; return; }
-    settling = true;
-    window.scrollTo({ top: ty, behavior: "smooth" });
+    const list: number[] = [];
+    const main = document.getElementById("contenido");
+    const blocks = main ? Array.from(main.children) as HTMLElement[] : [];
+    for (const el of blocks) {
+      const sc = scenes.find((s) => s.el === el);
+      const r = el.getBoundingClientRect();
+      const top = r.top + y;
+      if (sc) { for (const k of sc.stops) list.push(sc.top + k * sc.range); continue; }
+      // sección de texto: una parada por pantalla hasta mostrarla entera
+      list.push(top);
+      const end = top + r.height - vh;
+      for (let t = top + vh * 0.85; t < end; t += vh * 0.85) list.push(t);
+      if (end > top + 2) list.push(end);
+    }
+    list.push(document.documentElement.scrollHeight - vh); // pie
+    const max = document.documentElement.scrollHeight - vh;
+    stops = Array.from(new Set(list.map((v) => Math.round(clamp(v, 0, max))))).sort((a, b) => a - b)
+      .filter((v, i, a) => i === 0 || v - a[i - 1] > 24);
   }
 
-  function onScroll() {
-    const y = window.scrollY;
-    if (y !== lastY && !settling) dir = Math.sign(y - lastY);
-    scrollDelta += y - lastY;
-    lastY = y;
-    dirty = true;
-    window.clearTimeout(idle);
-    idle = window.setTimeout(settle, 170);
+  function nearest(y: number) {
+    let best = 0;
+    for (let i = 1; i < stops.length; i++) if (Math.abs(stops[i] - y) < Math.abs(stops[best] - y)) best = i;
+    return best;
+  }
+
+  function goTo(to: number) {
+    const from = window.scrollY;
+    const dist = Math.abs(to - from);
+    if (dist < 2) return;
+    const dur = clamp(650 + (dist / vh) * 380, 700, 2100);
+    anim = { from, to, start: performance.now(), dur };
     wake();
   }
-  const onTouchStart = () => { touching = true; settling = false; };
-  const onTouchEnd = () => { touching = false; window.clearTimeout(idle); idle = window.setTimeout(settle, 220); };
-  const onUserInput = () => { settling = false; };
+
+  function step(dir: number) {
+    if (!stops.length) return;
+    const y = anim ? anim.to : window.scrollY;
+    let target: number | undefined;
+    if (dir > 0) target = stops.find((v) => v > y + 4);
+    else for (let i = stops.length - 1; i >= 0; i--) if (stops[i] < y - 4) { target = stops[i]; break; }
+    if (target !== undefined) goTo(target);
+  }
+
+  function runAnim(t: number) {
+    if (!anim) return;
+    const k = clamp((t - anim.start) / anim.dur);
+    window.scrollTo(0, Math.round(anim.from + (anim.to - anim.from) * ease(k)));
+    if (k >= 1) { anim = null; animEnd = t; }
+  }
+
+  function onWheel(e: WheelEvent) {
+    if (off() || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    e.preventDefault();
+    const now = performance.now();
+    const d = Math.abs(e.deltaY);
+    const gap = now - lastWheel;
+    lastWheel = now;
+    // un gesto nuevo: tras una pausa, o un impulso claramente mayor que la inercia anterior
+    const fresh = gap > 200 || (d > lastDelta * 1.6 && d > 20);
+    lastDelta = d;
+    if (anim || d < 3 || !fresh || now - animEnd < 120) return;
+    step(Math.sign(e.deltaY));
+  }
+
+  function onKey(e: KeyboardEvent) {
+    if (off() || e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target as HTMLElement | null;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName))) return;
+    let dir = 0;
+    if (e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey)) dir = 1;
+    else if (e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey)) dir = -1;
+    else if (e.key === "Home") { e.preventDefault(); goTo(stops[0]); return; }
+    else if (e.key === "End") { e.preventDefault(); goTo(stops[stops.length - 1]); return; }
+    if (!dir) return;
+    e.preventDefault();
+    if (!anim) step(dir);
+  }
+
+  function onTouchStart(e: TouchEvent) {
+    if (e.touches.length !== 1) return;
+    touchY = e.touches[0].clientY;
+    touchX = e.touches[0].clientX;
+  }
+  function onTouchMove(e: TouchEvent) {
+    if (off() || e.touches.length !== 1 || body.classList.contains("menu-open")) return;
+    e.preventDefault(); // el gesto lo resuelve la parada, no el scroll nativo
+  }
+  function onTouchEnd(e: TouchEvent) {
+    if (off() || body.classList.contains("menu-open")) return;
+    const t = e.changedTouches[0];
+    const dy = touchY - t.clientY;
+    const dx = touchX - t.clientX;
+    if (Math.abs(dy) < 36 || Math.abs(dy) < Math.abs(dx) || anim) return;
+    step(Math.sign(dy));
+  }
+
+  // Enlaces internos (#proyectos, /#contacto…): llevan a la parada de esa sección
+  function onClick(e: MouseEvent) {
+    const a = (e.target as HTMLElement | null)?.closest?.("a");
+    if (!a || off()) return;
+    const href = a.getAttribute("href") || "";
+    const hash = href.startsWith("#") ? href : href.startsWith("/#") ? href.slice(1) : "";
+    if (!hash || hash.length < 2) return;
+    const el = document.getElementById(hash.slice(1));
+    if (!el) return;
+    e.preventDefault();
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const target = stops.find((v) => v >= top - 2) ?? stops[stops.length - 1];
+    goTo(target);
+    history.replaceState(null, "", hash);
+  }
+
+  // Barra de scroll o saltos externos: al soltar, ir a la parada más cercana
+  function onScroll() {
+    dirty = true;
+    const y = window.scrollY;
+    scrollDelta += y - lastY;
+    lastY = y;
+    wake();
+    if (anim || off()) return;
+    window.clearTimeout(idle);
+    idle = window.setTimeout(() => {
+      if (anim) return;
+      const i = nearest(window.scrollY);
+      if (Math.abs(stops[i] - window.scrollY) > 2) goTo(stops[i]);
+    }, 220);
+  }
+  let lastY = window.scrollY;
 
   // ── Hilo rojo ─────────────────────────────────────────
   const anchors = Array.from(document.querySelectorAll<HTMLElement>("[data-thread]"));
@@ -242,7 +352,7 @@ export function startEngine(): () => void {
   // ── Revelados al entrar en pantalla ───────────────────
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-  }, { rootMargin: "0px 0px -12% 0px" });
+  }, { rootMargin: "0px 0px 15% 0px" });
   document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
 
   // ── Partículas ────────────────────────────────────────
@@ -298,7 +408,7 @@ export function startEngine(): () => void {
       p.s = 10 + R() * 24; p.vy = 900 + R() * 600; p.o = 0.15 + R() * 0.35;
     } else {
       p.x = vw * (0.08 + R() * 0.84); p.y = vh * (0.55 + R() * 0.5);
-      p.s = 16 + R() * 30; p.vy = -(30 + R() * 60); p.life = 0;
+      p.s = 8 + R() * 16; p.vy = -(40 + R() * 70); p.life = 0;
     }
     return p;
   }
@@ -308,7 +418,7 @@ export function startEngine(): () => void {
     mode = next;
     // las que ya están no desaparecen: aceleran y se desvanecen
     for (const q of parts) q.leaving = true;
-    target = ({ petals: lowPower ? 12 : 24, leaves: lowPower ? 8 : 16, shift: lowPower ? 60 : 120, rain: lowPower ? 50 : 90, "": 0 } as Record<Mode, number>)[next];
+    target = ({ petals: lowPower ? 12 : 24, leaves: lowPower ? 8 : 16, shift: lowPower ? 40 : 70, rain: lowPower ? 50 : 90, "": 0 } as Record<Mode, number>)[next];
   }
 
   function sprite(key: "petal" | "leaf" | "ink", frame: number, x: number, y: number, size: number, rot: number, alpha: number) {
@@ -372,6 +482,7 @@ export function startEngine(): () => void {
     if (!alive) return;
     const dt = Math.min(0.05, (t - lastT) / 1000);
     lastT = t;
+    runAnim(t);
     if (dirty) {
       dirty = false;
       const y = window.scrollY;
@@ -386,7 +497,7 @@ export function startEngine(): () => void {
         else if (name === "shift") {
           setMode("shift");
           rainLevel = clamp((p - 0.42) / 0.25);
-          inkLevel = clamp((p - 0.12) / 0.14) * (1 - clamp((p - 0.74) / 0.2));
+          inkLevel = clamp((p - 0.12) / 0.12) * (1 - clamp((p - 0.45) / 0.12));
         } else if (name === "alley") { setMode("rain"); rainLevel = 1; }
         else if (name === "roof") { setMode("rain"); rainLevel = 1 - p * 0.7; }
         else setMode("");
@@ -394,7 +505,7 @@ export function startEngine(): () => void {
     }
     if (ctx && !reduced && !document.hidden) drawParticles(dt);
     // si no hay nada que animar, el bucle duerme hasta el siguiente scroll
-    if (!dirty && parts.length === 0) { sleeping = true; ctx?.clearRect(0, 0, cv?.width || 0, cv?.height || 0); return; }
+    if (!dirty && !anim && parts.length === 0) { sleeping = true; ctx?.clearRect(0, 0, cv?.width || 0, cv?.height || 0); return; }
     raf = requestAnimationFrame(frame);
   }
 
@@ -406,13 +517,16 @@ export function startEngine(): () => void {
   ro.observe(document.body);
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onResize);
+  window.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("keydown", onKey);
   window.addEventListener("touchstart", onTouchStart, { passive: true });
+  window.addEventListener("touchmove", onTouchMove, { passive: false });
   window.addEventListener("touchend", onTouchEnd, { passive: true });
-  window.addEventListener("wheel", onUserInput, { passive: true });
-  window.addEventListener("keydown", onUserInput);
+  document.addEventListener("click", onClick);
   document.fonts?.ready.then(onResize).catch(() => undefined);
   window.addEventListener("load", onResize);
   raf = requestAnimationFrame(frame);
+  window.setTimeout(() => { if (!off() && !anim) { const i = nearest(window.scrollY); if (Math.abs(stops[i] - window.scrollY) > 2) goTo(stops[i]); } }, 400);
 
   return () => {
     alive = false;
@@ -422,10 +536,12 @@ export function startEngine(): () => void {
     io.disconnect();
     window.removeEventListener("scroll", onScroll);
     window.removeEventListener("resize", onResize);
+    window.removeEventListener("wheel", onWheel);
+    window.removeEventListener("keydown", onKey);
     window.removeEventListener("touchstart", onTouchStart);
+    window.removeEventListener("touchmove", onTouchMove);
     window.removeEventListener("touchend", onTouchEnd);
-    window.removeEventListener("wheel", onUserInput);
-    window.removeEventListener("keydown", onUserInput);
+    document.removeEventListener("click", onClick);
     window.removeEventListener("load", onResize);
     for (const [el, h] of focusHandlers) el.removeEventListener("focusin", h);
     root.classList.remove("engine-on");

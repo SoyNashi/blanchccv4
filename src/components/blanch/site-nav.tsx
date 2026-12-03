@@ -6,7 +6,6 @@ const LINKS: [string, string][] = [
   ["/#quien", "Quién"],
   ["/#enfoque", "Enfoque"],
   ["/#proyectos", "Proyectos"],
-  ["/#hago", "Qué hago"],
   ["/blog", "Blog"],
   ["/#contacto", "Contacto"],
 ];
