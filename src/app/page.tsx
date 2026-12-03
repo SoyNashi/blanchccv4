@@ -1,9 +1,39 @@
-import ReferenceHome from "@/components/sections/reference-home";
+import type { Metadata } from "next";
+import BlanchHome from "@/components/blanch/home";
+import type { Certification, Post, Project, SecondaryProject, Service } from "@/components/blanch/types";
 import projectsData from "@/data/projects.json";
 import servicesData from "@/data/services.json";
 import certificationsData from "@/data/certifications.json";
 import secondaryProjects from "@/data/secondary-projects.json";
 import postsData from "@/data/posts";
-export default function Home(){
- return <ReferenceHome projects={[...projectsData].sort((a,b)=>a.order-b.order)} services={[...servicesData].sort((a,b)=>a.order-b.order)} certifications={[...certificationsData].sort((a,b)=>a.order-b.order)} secondaryProjects={secondaryProjects} posts={[...postsData].sort((a,b)=>new Date(b.createdAt).getTime()-new Date(a.createdAt).getTime())}/>;
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://blanch.cc" },
+};
+
+const byOrder = <T extends { order: number }>(a: T, b: T) => a.order - b.order;
+
+export default function Home() {
+  const posts = ([...postsData] as Post[]).sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Nil Blanch",
+    url: "https://blanch.cc",
+    email: "mailto:nil@blanch.cc",
+    jobTitle: "Desarrollador web y de aplicaciones",
+    sameAs: ["https://linkedin.com/in/nilblanch", "https://github.com/nilblanch", "https://reddit.com/u/nilblanch"],
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+      <BlanchHome
+        projects={([...projectsData] as Project[]).sort(byOrder)}
+        services={([...servicesData] as Service[]).sort(byOrder)}
+        certifications={([...certificationsData] as Certification[]).sort(byOrder)}
+        secondaryProjects={secondaryProjects as Record<string, SecondaryProject[]>}
+        posts={posts}
+      />
+    </>
+  );
 }
