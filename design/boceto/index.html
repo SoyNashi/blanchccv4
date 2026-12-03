@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blanch.cc — Boceto · El mismo lugar, mil años después</title>
+<meta name="description" content="Nil Blanch. Desarrollo páginas web y aplicaciones a medida. Diseño brutalista, software propio y tecnología bajo tu control.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E0E10">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/shippori-mincho-b1@5/latin-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/shippori-mincho-b1@5/latin-800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zen-kaku-gothic-new@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zen-kaku-gothic-new@5/latin-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dotgothic16@5/latin-400.css">
+<link rel="stylesheet" href="css/boceto.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='11' r='8' fill='%23D0321E'/%3E%3Crect x='15' y='19' width='2' height='12' fill='%23D0321E'/%3E%3C/svg%3E">
+</head>
+<body data-mode="ink">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav" aria-label="Navegación principal">
+  <a class="nav__mark" href="#inicio" aria-label="Blanch.cc, inicio">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="8"/><rect x="15" y="19" width="2" height="12"/></svg>
+    <span>Blanch.cc</span>
+  </a>
+  <nav>
+    <ul>
+      <li><a href="#quien">Quién</a></li>
+      <li><a href="#oficio">Oficio</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="https://blanch.cc/blog">Blog</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Capas globales: hilo rojo y partículas -->
+<svg class="thread" aria-hidden="true"><path class="thread__ink"/><path class="thread__light"/></svg>
+<canvas class="particles" aria-hidden="true"></canvas>
+
+<main id="contenido">
+
+<!-- ═══════════ I · HERO · Amanecer ═══════════ -->
+<section class="scene scene--hero" id="inicio" data-scene="hero" aria-labelledby="hero-title">
+  <div class="stage">
+    <div class="hero__copy" style="--fade:1">
+      <p class="vert" aria-hidden="true">夜明け</p>
+      <h1 id="hero-title" class="wordmark">Blanch<span>.cc</span></h1>
+      <p class="hero__line">Nil Blanch · Desarrollo web y aplicaciones propias.</p>
+      <span class="anchor anchor--hero" data-thread></span>
+      <p class="hero__scroll">Desciende</p>
+    </div>
+    <div class="plate" data-pan>
+      <div class="layer" style="--y:-4"><img class="sky" src="assets/hero/h01-cielo.webp" alt="" fetchpriority="high"></div>
+      <div class="layer" style="--y:-30"><img class="sun" src="assets/hero/h02-sol.webp" alt=""></div>
+      <div class="layer" style="--y:-8;--x:6"><img class="full" src="assets/hero/h03-nubes-oro.webp" alt=""></div>
+      <div class="layer" style="--y:-2"><img class="full" src="assets/hero/h04-cordillera-lejana.webp" alt=""></div>
+      <div class="layer mist" style="--y:-5;--x:-4"><img class="full" src="assets/hero/h07-niebla.webp" alt=""></div>
+      <div class="layer" style="--y:4"><img class="full" src="assets/hero/h05-cordillera-media.webp" alt=""></div>
+      <div class="layer" style="--y:12"><img class="full" src="assets/hero/h06-valle-cercano.webp" alt=""></div>
+      <div class="layer" style="--y:14">
+        <div class="torii-slot"><img src="assets/hero/h08-torii.webp" alt=""><span class="anchor anchor--torii" data-thread></span></div>
+      </div>
+      <div class="layer" style="--y:-40;--s:.5"><img class="branch" src="assets/hero/h09-rama-cerezo.webp" alt=""></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ II · Introducción ═══════════ -->
+<section class="intro paper" id="quien" aria-labelledby="quien-title">
+  <p class="intro__kanji" aria-hidden="true">縁</p>
+  <div class="intro__text">
+    <h2 id="quien-title">Nil Blanch</h2>
+    <p class="lead">Desarrollo páginas web y aplicaciones a medida. Diseño brutalista, software propio y tecnología bajo tu control.</p>
+    <p class="pending">Aquí irá tu presentación. Texto pendiente: no lo invento, lo escribes tú o apruebas un borrador.</p>
+  </div>
+  <div class="intro__cable" aria-hidden="true">
+    <span class="anchor" data-thread></span>
+    <img src="assets/intro/i05-cable-tatami.webp" alt="" loading="lazy">
+    <span class="anchor anchor--bottom" data-thread></span>
+  </div>
+  <figure class="intro__photo torn reveal">
+    <img src="assets/intro/i04-mesa-monitor.webp" alt="" loading="lazy">
+    <figcaption class="ph-tag">I04 · mesa y monitor apagado (placeholder)</figcaption>
+  </figure>
+</section>
+
+<!-- ═══════════ III · Oficio / Filosofía · La senda ═══════════ -->
+<section class="scene scene--path" id="oficio" data-scene="path" data-steps="4" aria-labelledby="oficio-title">
+  <div class="stage">
+    <img class="cover bg-path" src="assets/filosofia/p01-senda-torii.webp" alt="" loading="lazy">
+    <img class="cover mist" src="assets/filosofia/p04-niebla-bosque.webp" alt="" loading="lazy">
+    <img class="cover bamboo bamboo--mid bamboo--l" src="assets/filosofia/p02-bambu-medio.webp" alt="" loading="lazy">
+    <img class="cover bamboo bamboo--mid bamboo--r" src="assets/filosofia/p02-bambu-medio.webp" alt="" loading="lazy">
+    <span class="anchor anchor--vp" data-thread></span>
+
+    <h2 id="oficio-title" class="path__title">La senda<small>Cada puerta, una forma de trabajar.</small></h2>
+
+    <ol class="gates">
+      <li class="gate" style="--i:0">
+        <img class="gate__torii" src="assets/filosofia/p05-torii-frontal.webp" alt="" loading="lazy">
+        <div class="gate__text"><h3>Desarrollo web full stack</h3><p>Diseño y desarrollo de páginas web y aplicaciones a medida. Trabajo tanto la interfaz como la lógica que hay detrás.</p></div>
+      </li>
+      <li class="gate" style="--i:1">
+        <img class="gate__torii" src="assets/filosofia/p05-torii-frontal.webp" alt="" loading="lazy">
+        <div class="gate__text"><h3>Diseño UI/UX</h3><p>Interfaces con una identidad visual propia, cuidando la estructura, la claridad y la experiencia de uso.</p></div>
+      </li>
+      <li class="gate" style="--i:2">
+        <img class="gate__torii" src="assets/filosofia/p05-torii-frontal.webp" alt="" loading="lazy">
+        <div class="gate__text"><h3>Consultoría técnica</h3><p>Decisiones sobre arquitectura, tecnologías, rendimiento y despliegue, con soluciones comprensibles y mantenibles.</p></div>
+      </li>
+      <li class="gate" style="--i:3">
+        <img class="gate__torii" src="assets/filosofia/p05-torii-frontal.webp" alt="" loading="lazy">
+        <div class="gate__text"><h3>APIs y automatización</h3><p>Conecto aplicaciones y servicios para que compartan información y automatizo las tareas repetitivas.</p></div>
+      </li>
+    </ol>
+
+    <img class="cover bamboo bamboo--near bamboo--l" src="assets/filosofia/p03-bambu-cercano.webp" alt="" loading="lazy">
+    <img class="cover bamboo bamboo--near bamboo--r" src="assets/filosofia/p03-bambu-cercano.webp" alt="" loading="lazy">
+    <div class="path__exit"></div>
+  </div>
+</section>
+
+<!-- ═══════════ IV · Transición · Mil años después ═══════════ -->
+<section class="scene scene--shift" data-scene="shift" aria-label="Transición: el mismo valle, mil años después">
+  <div class="stage">
+    <div class="plate" data-pan>
+      <div class="layer"><img class="sky" src="assets/hero/h01-cielo.webp" alt=""></div>
+      <div class="layer"><img class="sun" src="assets/hero/h02-sol.webp" alt=""></div>
+      <div class="layer"><img class="full" src="assets/hero/h04-cordillera-lejana.webp" alt=""></div>
+      <div class="layer"><img class="full" src="assets/hero/h05-cordillera-media.webp" alt=""></div>
+      <div class="layer"><img class="full" src="assets/hero/h06-valle-cercano.webp" alt=""></div>
+      <div class="layer"><div class="torii-slot"><img src="assets/hero/h08-torii.webp" alt=""></div></div>
+    </div>
+    <div class="dusk"></div>
+
+    <div class="plate plate--city" data-pan>
+      <div class="layer"><img class="sky" src="assets/transicion/t01-cielo-noche.webp" alt="" loading="lazy"></div>
+      <div class="layer"><img class="sun led" src="assets/transicion/t02-disco-led.webp" alt="" loading="lazy"></div>
+      <div class="layer" style="--y:-2"><img class="full" src="assets/transicion/t03-megaestructuras-lejanas.webp" alt="" loading="lazy"></div>
+      <div class="layer mist" style="--y:-3"><img class="full" src="assets/transicion/t09-smog-neon.webp" alt="" loading="lazy"></div>
+      <div class="layer" style="--y:3"><img class="full" src="assets/transicion/t04-ciudad-media.webp" alt="" loading="lazy"></div>
+      <div class="layer" style="--y:6"><img class="full" src="assets/transicion/t05-ciudad-cercana.webp" alt="" loading="lazy"></div>
+      <div class="layer" style="--y:7">
+        <div class="torii-slot"><img src="assets/transicion/t06-puerta-hormigon.webp" alt="" loading="lazy"><span class="anchor anchor--torii" data-thread="light"></span></div>
+      </div>
+      <div class="layer" style="--y:-10;--s:.2"><img class="branch" src="assets/transicion/t07-cables-primer-plano.webp" alt="" loading="lazy"></div>
+    </div>
+
+    <p class="shift__caption"><span aria-hidden="true" class="vert">千年後</span>El mismo lugar,<br>mil años después.</p>
+  </div>
+</section>
+
+<!-- ═══════════ V · Proyectos · El callejón ═══════════ -->
+<section class="scene scene--alley" id="proyectos" data-scene="alley" data-steps="4" aria-labelledby="proyectos-title">
+  <div class="stage">
+    <img class="cover bg-alley" src="assets/proyectos/j01-callejon.webp" alt="" loading="lazy">
+    <span class="anchor anchor--vp" data-thread="light"></span>
+    <h2 id="proyectos-title" class="alley__title">Proyectos</h2>
+
+    <article class="sign sign--main" style="--i:0;--side:-1">
+      <div class="sign__media sign__media--logo"><img src="assets/proyectos/real-gn.webp" alt="Logotipo de GhostNet" loading="lazy"></div>
+      <p class="sign__status">Proyecto principal · En desarrollo</p>
+      <h3>GhostNet</h3>
+      <p>Infraestructura digital independiente para conectar servicios, personas y organizaciones mediante una red de nodos colaborativos: comunicaciones, almacenamiento P2P, servicios privados y enrutamiento de APIs.</p>
+      <ul class="tags"><li>Infraestructura P2P</li><li>Nodos colaborativos</li><li>Almacenamiento distribuido</li><li>Privacidad</li></ul>
+      <a class="sign__link" href="https://blanch.cc/blog/ghostnet-infraestructura-digital-descentralizada">Leer el artículo</a>
+    </article>
+
+    <article class="sign" style="--i:1;--side:1">
+      <div class="sign__media"><img src="assets/proyectos/real-bastet.webp" alt="Captura de Bastet Project" loading="lazy"></div>
+      <p class="sign__status">En desarrollo</p>
+      <h3>Bastet Project</h3>
+      <p>Una marca de ropa con identidad propia, orientada a romper con los planteamientos convencionales.</p>
+      <ul class="tags"><li>Node.js</li><li>Next.js</li><li>E-commerce</li><li>Branding</li></ul>
+      <p class="pending pending--dark">Enlace pendiente</p>
+    </article>
+
+    <article class="sign" style="--i:2;--side:-1">
+      <div class="sign__media"><img src="assets/proyectos/real-blau360.webp" alt="Captura de Blau360" loading="lazy"></div>
+      <h3>Blau360</h3>
+      <p>Sitio web con Vite sobre servidor Apache, diseño propio e integración de un feed RSS mediante MCP.</p>
+      <ul class="tags"><li>Vite</li><li>Apache</li><li>RSS</li><li>MCP</li></ul>
+      <p class="pending pending--dark">Enlace pendiente</p>
+    </article>
+
+    <article class="sign" style="--i:3;--side:1">
+      <div class="sign__media sign__media--logo"><img src="assets/proyectos/real-bitzeta.webp" alt="Logotipo de BitZeta" loading="lazy"></div>
+      <p class="sign__status">Activo</p>
+      <h3>BitZeta</h3>
+      <p>Portal de noticias sobre WordPress usado como laboratorio propio de experimentación SEO.</p>
+      <ul class="tags"><li>WordPress</li><li>SEO</li><li>Experimentación</li></ul>
+      <p class="pending pending--dark">Enlace pendiente</p>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════ VI · Contacto · La azotea ═══════════ -->
+<section class="scene scene--roof" id="contacto" data-scene="roof" aria-labelledby="contacto-title">
+  <div class="stage">
+    <img class="cover" src="assets/contacto/c01-azotea.webp" alt="" loading="lazy">
+    <div class="roof__sunclip"><img class="roof__sun" src="assets/hero/h02-sol.webp" alt="" loading="lazy"></div>
+    <div class="terminal">
+      <div class="terminal__port" aria-hidden="true">
+        <span class="anchor" data-thread="light"></span>
+        <img src="assets/contacto/c03-puerto-red.webp" alt="" loading="lazy">
+      </div>
+      <h2 id="contacto-title">Hablemos</h2>
+      <dl>
+        <div><dt>correo</dt><dd><a href="mailto:nil@blanch.cc">nil@blanch.cc</a></dd></div>
+        <div><dt>linkedin</dt><dd><a href="https://linkedin.com/in/nilblanch" rel="noopener">in/nilblanch</a></dd></div>
+        <div><dt>github</dt><dd><a href="https://github.com/nilblanch" rel="noopener">nilblanch</a></dd></div>
+        <div><dt>reddit</dt><dd><a href="https://reddit.com/u/nilblanch" rel="noopener">u/nilblanch</a></dd></div>
+        <div><dt>paypal</dt><dd><a href="https://paypal.me/nilblanch" rel="noopener">paypal.me/nilblanch</a></dd></div>
+      </dl>
+      <p class="terminal__cursor" aria-hidden="true">_</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <svg class="hanko" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="8"/><rect x="15" y="19" width="2" height="12"/></svg>
+  <p class="footer__name">Blanch.cc</p>
+  <ul>
+    <li><a href="https://blanch.cc/blog">Blog</a></li>
+    <li><a href="https://blanch.cc/rss.xml">RSS</a></li>
+    <li><a href="https://github.com/nilblanch" rel="noopener">GitHub</a></li>
+  </ul>
+  <p class="footer__year">© 2026 Nil Blanch</p>
+</footer>
+
+<script type="module" src="js/boceto.js"></script>
+</body>
+</html>
