@@ -22,7 +22,7 @@ export default function Home() {
     url: "https://blanch.cc",
     email: "mailto:nil@blanch.cc",
     jobTitle: "Desarrollador web y de aplicaciones",
-    sameAs: ["https://linkedin.com/in/nilblanch", "https://github.com/nilblanch", "https://reddit.com/u/nilblanch"],
+    sameAs: ["https://www.linkedin.com/in/nil-blanch/", "https://github.com/SoyNashi", "https://www.reddit.com/user/soyNashi/"],
   };
   return (
     <>

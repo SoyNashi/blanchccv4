@@ -4,7 +4,7 @@ import HomeEngine from "./home-engine";
 import SiteNav from "./site-nav";
 import type { Certification, Post, Project, SecondaryProject, Service } from "./types";
 
-// La home es solo la narrativa ilustrada. Servicios y formación viven en sus páginas / pie.
+// Todo el contenido vive dentro del mundo ilustrado: rótulos, panel de estación, notas y tablillas ema.
 
 const A = "/assets";
 
@@ -32,10 +32,16 @@ const PROJECT_ART: Record<string, string> = {
 };
 const SOCIAL = [
   ["correo", "nil@blanch.cc", "mailto:nil@blanch.cc"],
-  ["linkedin", "in/nilblanch", "https://linkedin.com/in/nilblanch"],
-  ["github", "nilblanch", "https://github.com/nilblanch"],
-  ["reddit", "u/nilblanch", "https://reddit.com/u/nilblanch"],
+  ["linkedin", "in/nil-blanch", "https://www.linkedin.com/in/nil-blanch/"],
+  ["github", "SoyNashi", "https://github.com/SoyNashi"],
+  ["reddit", "u/soyNashi", "https://www.reddit.com/user/soyNashi/"],
 ];
+const SECURITY_SERVICE: Service = {
+  id: "security",
+  title: "Seguridad y privacidad digital",
+  description: "Revisión de buenas prácticas para aplicaciones y webs: control de accesos, protección de datos, configuración segura, actualizaciones y reducción de superficies de exposición.",
+  order: 5,
+};
 
 
 type Props = {
@@ -46,13 +52,13 @@ type Props = {
   posts: Post[];
 };
 
-export default function BlanchHome({ projects, secondaryProjects, posts }: Props) {
+export default function BlanchHome({ projects, services, certifications, secondaryProjects, posts }: Props) {
   const published = posts.filter((p) => p.published);
   const postById = (id: string) => published.find((p) => p.id === id);
   const steps = PRINCIPLES.length;
   const firstSentence = (t: string) => (t.match(/^.*?[.!?](\s|$)/)?.[0] || t).trim();
   type Sign = { key: string; art: string; kicker?: string; title: string; text?: string; tags?: string[];
-    list?: { label: string; href?: string }[]; link?: { href: string; label: string; external?: boolean } };
+    groups?: { name: string; items: { label: string; href?: string }[] }[]; link?: { href: string; label: string; external?: boolean } };
   const signs: Sign[] = projects.map((p) => {
     const post = (PROJECT_POSTS[p.id] || p.relatedPostIds || []).map(postById).find(Boolean);
     const url = PROJECT_URLS[p.id];
@@ -66,12 +72,11 @@ export default function BlanchHome({ projects, secondaryProjects, posts }: Props
       link: url ? { href: url, label: "Visitar sitio", external: true } : post ? { href: `/blog/${post.slug}`, label: "Leer el artículo" } : undefined,
     };
   });
-  const lastPost = published[0];
-  if (lastPost) signs.push({ key: "blog", art: `${A}/proyectos/j09-tema-escritura.webp`, kicker: `Blog · ${lastPost.category}`, title: lastPost.title,
-    text: firstSentence(lastPost.description), link: { href: "/blog", label: "Ver todas las ideas" } });
-  const archive = Object.values(secondaryProjects).flat();
-  if (archive.length) signs.push({ key: "archivo", art: `${A}/proyectos/j06-tema-seguridad.webp`, kicker: "Archivo", title: "Otros proyectos",
-    list: archive.map((a) => ({ label: a.name, href: a.link })) });
+  const groups = Object.entries(secondaryProjects).filter(([, items]) => items.length);
+  if (groups.length) signs.push({ key: "archivo", art: `${A}/proyectos/j03-vapor.webp`, kicker: "Archivo", title: "Otros proyectos",
+    groups: groups.map(([name, items]) => ({ name, items: items.map((a) => ({ label: a.name, href: a.link })) })) });
+  const allServices = [...services, SECURITY_SERVICE];
+  const ideas = published.slice(0, 3);
 
   return (
     <div className="bl" data-page="home">
@@ -98,8 +103,8 @@ export default function BlanchHome({ projects, secondaryProjects, posts }: Props
               <div className="layer layer--corner" style={{ "--y": -40, "--s": 0.5 } as CSSProperties}><img className="branch" src={`${A}/hero/h09-rama-cerezo.webp`} alt="" /></div>
             </div>
             <div className="hero__copy">
-              <p className="vert hero__kanji" aria-hidden="true">夜明け</p>
-              <h1 id="hero-title" className="wordmark">Blanch<span>.cc</span></h1>
+              <p className="vert hero__kanji" aria-hidden="true" translate="no">夜明け</p>
+              <h1 id="hero-title" className="wordmark" translate="no">Blanch<span>.cc</span></h1>
               <span className="brush" aria-hidden="true"><span className="anchor anchor--brush" data-thread="" /></span>
               <p className="hero__line">Nil Blanch · Webs con identidad. Tus datos, bajo tu control.</p>
             </div>
@@ -113,7 +118,7 @@ export default function BlanchHome({ projects, secondaryProjects, posts }: Props
             <img className="cover" src={`${A}/intro/i01-estancia-shoji.webp`} alt="" loading="lazy" decoding="async" />
             <img className="cover intro__shadows" src={`${A}/intro/i02-sombras-shoji.webp`} alt="" loading="lazy" decoding="async" />
           </div>
-          <p className="intro__kanji" aria-hidden="true">縁</p>
+          <p className="intro__kanji" aria-hidden="true" translate="no">縁</p>
           <div className="intro__text" data-reveal="">
             <h2 id="quien-title">Nil Blanch</h2>
             <p className="lead">Soy Nil Blanch. Diseño y desarrollo webs y aplicaciones a medida, con identidad propia, seguridad y control sobre tus datos.</p>
@@ -122,11 +127,8 @@ export default function BlanchHome({ projects, secondaryProjects, posts }: Props
               <p>{MANIFESTO}</p>
             </div>
           </div>
-          <div className="intro__cable" aria-hidden="true">
-            <span className="anchor" data-thread="" />
-            <img src={`${A}/intro/i05-cable-tatami.webp`} alt="" loading="lazy" decoding="async" />
-            <span className="anchor anchor--bottom" data-thread="" />
-          </div>
+          <span className="anchor intro__a1" data-thread="" />
+          <span className="anchor intro__a2" data-thread="" />
           <figure className="intro__photo torn" data-reveal="">
             <img src={`${A}/intro/i04-mesa-monitor.webp`} width={1536} height={1024} alt="Mesa baja sobre tatami con teclado, monitor apagado y piedra de tinta" loading="lazy" decoding="async" />
           </figure>
@@ -172,9 +174,9 @@ export default function BlanchHome({ projects, secondaryProjects, posts }: Props
             <div className="plate plate--city" data-pan>
               <div className="layer"><img className="sky" src={`${A}/transicion/t01-cielo-noche.webp`} alt="" loading="lazy" /></div>
               <div className="layer layer--screen"><img className="sun led" src={`${A}/transicion/t02-disco-led.webp`} alt="" loading="lazy" /></div>
-              <div className="layer" style={{ "--y": -2 } as CSSProperties}><img className="full" style={{ "--oy": "-9%" } as CSSProperties} src={`${A}/transicion/t03-megaestructuras-lejanas.webp`} alt="" loading="lazy" /></div>
+              <div className="layer" style={{ "--y": -2 } as CSSProperties}><img className="full" style={{ "--oy": "-6%" } as CSSProperties} src={`${A}/transicion/t03-megaestructuras-lejanas.webp`} alt="" loading="lazy" /></div>
               <div className="layer mist" style={{ "--y": -3 } as CSSProperties}><img className="full" src={`${A}/transicion/t09-smog-neon.webp`} alt="" loading="lazy" /></div>
-              <div className="layer" style={{ "--y": 3 } as CSSProperties}><img className="full" style={{ "--oy": "-10%" } as CSSProperties} src={`${A}/transicion/t04-ciudad-media.webp`} alt="" loading="lazy" /></div>
+              <div className="layer" style={{ "--y": 3 } as CSSProperties}><img className="full" style={{ "--oy": "-6%" } as CSSProperties} src={`${A}/transicion/t04-ciudad-media.webp`} alt="" loading="lazy" /></div>
               <div className="layer" style={{ "--y": 6 } as CSSProperties}><img className="full" style={{ "--oy": "11%" } as CSSProperties} src={`${A}/transicion/t05-ciudad-cercana.webp`} alt="" loading="lazy" /></div>
               <div className="layer" style={{ "--y": 6 } as CSSProperties}>
                 <img className="gate-slot" src={`${A}/transicion/t06-puerta-hormigon.webp`} alt="" loading="lazy" />
@@ -182,7 +184,7 @@ export default function BlanchHome({ projects, secondaryProjects, posts }: Props
               </div>
               <div className="layer layer--corner" style={{ "--y": -10, "--s": 0.2 } as CSSProperties}><img className="branch" src={`${A}/transicion/t07-cables-primer-plano.webp`} alt="" loading="lazy" /></div>
             </div>
-            <p className="shift__caption"><span aria-hidden="true" className="vert">千年後</span>El mismo lugar,<br />mil años después.</p>
+            <p className="shift__caption"><span aria-hidden="true" translate="no" className="vert">千年後</span>El mismo lugar,<br />mil años después.</p>
           </div>
         </section>
 
@@ -201,11 +203,14 @@ export default function BlanchHome({ projects, secondaryProjects, posts }: Props
                 {sg.kicker && <p className="sign__status">{sg.kicker}</p>}
                 <h3>{sg.title}</h3>
                 {sg.text && <p className="sign__desc">{sg.text}</p>}
-                {sg.list && (
-                  <ul className="sign__list">
-                    {sg.list.map((l) => <li key={l.label}>{l.href ? <a href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a> : l.label}</li>)}
-                  </ul>
-                )}
+                {sg.groups && sg.groups.map((g) => (
+                  <div className="sign__group" key={g.name}>
+                    <p>{g.name}</p>
+                    <ul className="sign__list">
+                      {g.items.map((l) => <li key={l.label}>{l.href ? <a href={l.href} target="_blank" rel="noreferrer">{l.label}</a> : l.label}</li>)}
+                    </ul>
+                  </div>
+                ))}
                 {sg.tags && sg.tags.length > 0 && <ul className="tags">{sg.tags.slice(0, 4).map((t) => <li key={t}>{t}</li>)}</ul>}
                 {sg.link && (sg.link.external
                   ? <a className="sign__link" href={sg.link.href} target="_blank" rel="noreferrer">{sg.link.label} ↗</a>
@@ -217,12 +222,66 @@ export default function BlanchHome({ projects, secondaryProjects, posts }: Props
           </div>
         </section>
 
-        {/* ── VI · La azotea (contacto) ──────────────── */}
-        <section className="scene scene--roof" id="contacto" data-scene="roof" data-stops="1" data-tone="night" aria-labelledby="contacto-title">
+        {/* ── Estación (qué hago) ─────────────────────── */}
+        <section className="station" id="hago" data-tone="night" aria-labelledby="hago-title">
+          <img className="cover station__bg" src={`${A}/proyectos/j03-vapor.webp`} alt="" loading="lazy" decoding="async" />
+          <span className="anchor anchor--margin" data-thread="light" />
+          <div className="board" data-reveal="">
+            <div className="board__head">
+              <span className="board__kanji" aria-hidden="true" translate="no">案内</span>
+              <h2 id="hago-title">Qué hago</h2>
+            </div>
+            <ol className="board__rows">
+              {allServices.map((sv) => (
+                <li key={sv.id}>
+                  <span className="board__line">{sv.title}</span>
+                  <span className="board__desc">{firstSentence(sv.description)}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="board__note">Principalmente dedico mi tiempo a mis propios proyectos, pero estoy abierto a colaborar.</p>
+          </div>
+        </section>
+
+        {/* ── Escritorio (últimas ideas) ─────────────── */}
+        <section className="desk" id="ideas" data-tone="night" aria-labelledby="ideas-title">
+          <img className="cover desk__bg" src={`${A}/proyectos/j09-tema-escritura.webp`} alt="" loading="lazy" decoding="async" />
+          <span className="anchor anchor--margin" data-thread="light" />
+          <div className="desk__head" data-reveal="">
+            <h2 id="ideas-title">Últimas ideas</h2>
+            <Link className="more" href="/blog">Abrir el blog →</Link>
+          </div>
+          <div className="notes" data-reveal="">
+            {ideas.map((p, i) => (
+              <Link className="note" key={p.id} href={`/blog/${p.slug}`} style={{ "--r": `${[-2.4, 1.6, -0.8][i] ?? 0}deg` } as CSSProperties}>
+                <span className="note__meta">{p.category}</span>
+                <h3>{p.title}</h3>
+                <p>{firstSentence(p.description)}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* ── VI · La azotea (formación → contacto) ──── */}
+        <section className="scene scene--roof" id="contacto" data-scene="roof" data-stops="0,1" data-tone="night" aria-labelledby="contacto-title">
           <div className="stage">
             <div className="roof">
               <img className="roof__bg" src={`${A}/contacto/c01-azotea.webp`} alt="" loading="lazy" decoding="async" />
               <div className="roof__sunclip"><img className="roof__sun" src={`${A}/hero/h02-sol.webp`} alt="" loading="lazy" /></div>
+            </div>
+            <div className="ema-rack" aria-labelledby="formacion-title" id="formacion">
+              <h2 id="formacion-title">Formación</h2>
+              <div className="ema-rack__bar" aria-hidden="true" />
+              <ul className="ema">
+                {certifications.map((c, i) => (
+                  <li className="ema__tablet" key={c.id} style={{ "--r": `${[-3, 2, -1.5, 2.5][i % 4]}deg`, "--d": `${i * -1.3}s` } as CSSProperties}>
+                    <span className="ema__issuer">{c.issuer || "Formación"}</span>
+                    <span className="ema__name">{c.name}</span>
+                    <span className="ema__date">{c.date}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link className="more" href="/certifications">Ver toda la formación →</Link>
             </div>
             <img className="roof__kitsune" src={`${A}/guardianes/k02-kitsune-neon.webp`} alt="" loading="lazy" decoding="async" />
             <img className="roof__parapet" src={`${A}/contacto/c02-parapeto.webp`} alt="" loading="lazy" decoding="async" />

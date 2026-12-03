@@ -56,9 +56,9 @@ A = {
  "p07-rayos-luz":            ("filosofia", "screen", 1920, {}),
  "t01-cielo-noche":          ("transicion", "opaque", 2400, {}),
  "t02-disco-led":            ("transicion", "screen", 512, {}),
- "t03-megaestructuras-lejanas": ("transicion", "key", 2400, {"holes": True, "seeds": "tb", "t": 236}),
- "t04-ciudad-media":         ("transicion", "key", 2400, {"holes": True, "seeds": "tb", "t": 236}),
- "t05-ciudad-cercana":       ("transicion", "key", 2400, {"holes": True, "seeds": "tb", "t": 236}),
+ "t03-megaestructuras-lejanas": ("transicion", "key", 2400, {"erode": 2, "holes": True, "seeds": "tb", "t": 236}),
+ "t04-ciudad-media":         ("transicion", "key", 2400, {"erode": 2, "holes": True, "seeds": "tb", "t": 236}),
+ "t05-ciudad-cercana":       ("transicion", "key", 2400, {"erode": 2, "holes": True, "seeds": "tb", "t": 236}),
  "t06-puerta-hormigon":      ("transicion", "key", 800, {"holes": True, }),
  "t07-cables-primer-plano":  ("transicion", "key", 1280, {"holes": True, "t": 236}),
  "t08-tinta-pixeles-sprites":("transicion", "atlas", 1536, {"mode": "c2a", "grid": (4, 4)}),
@@ -96,7 +96,7 @@ def fit(im, w):
     if im.width > w: im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     return im
 
-def key_white(rgb, t=246, seeds="all", erase=(), holes=False):
+def key_white(rgb, t=246, seeds="all", erase=(), holes=False, erode=0):
     h, w, _ = rgb.shape
     near = rgb.min(2) >= t
     lab, _ = ndi.label(near)
@@ -113,6 +113,9 @@ def key_white(rgb, t=246, seeds="all", erase=(), holes=False):
     bg = ndi.binary_opening(bg, iterations=1)
     a = 1 - ndi.gaussian_filter(bg.astype(float), 1.1)
     a[bg & (ndi.distance_transform_edt(bg) > 3)] = 0
+    if erode:  # quita el halo claro que deja el fondo blanco en los contornos
+        a = ndi.grey_erosion(a, size=(2 * erode + 1, 2 * erode + 1))
+        a = ndi.gaussian_filter(a, 0.7)
     for (x0, y0, x1, y1) in erase:
         a[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)] = 0
     # limpiar el halo blanco en el borde: des-mezclar contra blanco
@@ -165,7 +168,7 @@ for stem, (folder, mode, maxw, o) in A.items():
     if mode in ("opaque", "screen", "multiply"):
         im.save(dst, "WEBP", quality=82, method=6)
     elif mode == "key":
-        out, a = key_white(rgb, o.get("t", 246), o.get("seeds", "all"), o.get("erase", ()), o.get("holes", False))
+        out, a = key_white(rgb, o.get("t", 246), o.get("seeds", "all"), o.get("erase", ()), o.get("holes", False), o.get("erode", 0))
         rgba(out, a).save(dst, "WEBP", quality=84, method=6)
     elif mode == "lum":
         lum = rgb @ [.299, .587, .114] / 255

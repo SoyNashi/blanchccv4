@@ -6,6 +6,7 @@ const LINKS: [string, string][] = [
   ["/#quien", "Quién"],
   ["/#enfoque", "Enfoque"],
   ["/#proyectos", "Proyectos"],
+  ["/#hago", "Qué hago"],
   ["/blog", "Blog"],
   ["/#contacto", "Contacto"],
 ];
@@ -34,7 +35,7 @@ export default function SiteNav({ tone }: { tone?: "ink" | "night" }) {
     <header className={`nav${open ? " nav--open" : ""}`} data-tone={tone} aria-label="Navegación principal">
       <Link className="nav__mark" href="/" aria-label="Blanch.cc, inicio" onClick={() => setOpen(false)}>
         <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="8" /><rect x="15" y="19" width="2" height="12" /></svg>
-        <span>Blanch.cc</span>
+        <span translate="no">Blanch.cc</span>
       </Link>
       <button className="nav__toggle" type="button" aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen(!open)}>
         <span>{open ? "Cerrar" : "Menú"}</span><i aria-hidden="true" />
