@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import posts from "@/data/posts";
 import SiteNav from "@/components/blanch/site-nav";
+import Pic from "@/components/blanch/pic";
 import SiteFooter from "@/components/blanch/site-footer";
 
 type Post = (typeof posts)[number];
@@ -74,7 +75,7 @@ export default function BlogPage() {
       <SiteNav tone="night" />
       <main id="contenido">
         <header className="page-head">
-          <img className="page-head__bg" src="/assets/proyectos/j09-tema-escritura.webp" alt="" />
+          <Pic className="page-head__bg" src="/assets/proyectos/j09-tema-escritura.webp" alt="" priority />
           <div className="page-head__inner">
             <p className="label">Blog · ideas y artículos</p>
             <h1>Opinión sobre <em className={swapping ? "is-swapping" : ""}>{WORDS[word]}</em></h1>

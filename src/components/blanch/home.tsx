@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import HomeEngine from "./home-engine";
+import Pic from "./pic";
 import SiteNav from "./site-nav";
 import type { Certification, Post, Project, SecondaryProject, Service } from "./types";
 
@@ -82,7 +83,7 @@ export default function BlanchHome({ projects, services, secondaryProjects, post
     <div className="bl" data-page="home">
       <a className="skip" href="#contenido">Saltar al contenido</a>
       <SiteNav />
-      <svg className="thread" aria-hidden="true"><path className="thread__ink" /><path className="thread__light" /></svg>
+      <svg className="thread" aria-hidden="true"><path className="thread__ink" /><path className="thread__glow" /><path className="thread__light" /></svg>
       <canvas className="particles" aria-hidden="true" />
 
       <main id="contenido">
@@ -90,17 +91,17 @@ export default function BlanchHome({ projects, services, secondaryProjects, post
         <section className="scene scene--hero" id="inicio" data-scene="hero" data-stops="0" data-tone="ink" aria-labelledby="hero-title">
           <div className="stage">
             <div className="plate" data-pan>
-              <div className="layer" style={{ "--y": -4 } as CSSProperties}><img className="sky" src={`${A}/hero/h01-cielo.webp`} alt="" fetchPriority="high" /></div>
-              <div className="layer" style={{ "--y": -26 } as CSSProperties}><img className="sun" src={`${A}/hero/h02-sol.webp`} alt="" /></div>
-              <div className="layer" style={{ "--y": -10, "--x": 5 } as CSSProperties}><img className="wide clouds" src={`${A}/hero/h03-nubes-oro.webp`} alt="" /></div>
-              <div className="layer mult" style={{ "--y": -1 } as CSSProperties}><img className="wide" style={{ "--oy": "-26%" } as CSSProperties} src={`${A}/hero/h04-cordillera-lejana.webp`} alt="" /></div>
-              <div className="layer mist" style={{ "--y": -4, "--x": -4 } as CSSProperties}><img className="full" style={{ "--oy": "-6%" } as CSSProperties} src={`${A}/hero/h07-niebla.webp`} alt="" /></div>
+              <div className="layer" style={{ "--y": -4 } as CSSProperties}><Pic className="sky" src={`${A}/hero/h01-cielo.webp`} alt="" priority /></div>
+              <div className="layer" style={{ "--y": -26 } as CSSProperties}><Pic className="sun" src={`${A}/hero/h02-sol.webp`} alt="" loading="eager" /></div>
+              <div className="layer" style={{ "--y": -10, "--x": 5 } as CSSProperties}><Pic className="wide clouds" src={`${A}/hero/h03-nubes-oro.webp`} alt="" loading="eager" fetchPriority="low" /></div>
+              <div className="layer mult" style={{ "--y": -1 } as CSSProperties}><Pic className="wide" style={{ "--oy": "-26%" } as CSSProperties} src={`${A}/hero/h04-cordillera-lejana.webp`} alt="" loading="eager" fetchPriority="low" /></div>
+              <div className="layer mist" style={{ "--y": -4, "--x": -4 } as CSSProperties}><Pic className="full" style={{ "--oy": "-6%" } as CSSProperties} src={`${A}/hero/h07-niebla.webp`} alt="" loading="eager" fetchPriority="low" /></div>
               <div className="layer" style={{ "--y": 5 } as CSSProperties}>
-                <img className="full" src={`${A}/hero/h05-cordillera-media.webp`} alt="" fetchPriority="high" />
+                <Pic className="full" src={`${A}/hero/h05-cordillera-media.webp`} alt="" priority />
                 <span className="anchor" style={{ left: "23.2%", top: "69.5%" }} data-thread="" />
               </div>
-              <div className="layer" style={{ "--y": 22, "--s": 0.08 } as CSSProperties}><img className="full" style={{ "--oy": "18%" } as CSSProperties} src={`${A}/hero/h06-valle-cercano.webp`} alt="" /></div>
-              <div className="layer layer--corner" style={{ "--y": -40, "--s": 0.5 } as CSSProperties}><img className="branch" src={`${A}/hero/h09-rama-cerezo.webp`} alt="" /></div>
+              <div className="layer" style={{ "--y": 22, "--s": 0.08 } as CSSProperties}><Pic className="full" style={{ "--oy": "18%" } as CSSProperties} src={`${A}/hero/h06-valle-cercano.webp`} alt="" loading="eager" fetchPriority="low" /></div>
+              <div className="layer layer--corner" style={{ "--y": -40, "--s": 0.5 } as CSSProperties}><Pic className="branch" src={`${A}/hero/h09-rama-cerezo.webp`} alt="" loading="eager" fetchPriority="low" /></div>
             </div>
             <div className="hero__copy">
               <p className="vert hero__kanji" aria-hidden="true" translate="no">夜明け</p>
@@ -113,10 +114,10 @@ export default function BlanchHome({ projects, services, secondaryProjects, post
 
         {/* ── II · Quién ─────────────────────────────── */}
         <section className="intro" id="quien" data-tone="ink" aria-labelledby="quien-title">
-          <img className="intro__torn" src={`${A}/global/tx05-borde-rasgado.webp`} alt="" aria-hidden="true" />
+          <Pic className="intro__torn" src={`${A}/global/tx05-borde-rasgado.webp`} alt="" aria-hidden="true" />
           <div className="intro__room" aria-hidden="true">
-            <img className="cover" src={`${A}/intro/i01-estancia-shoji.webp`} alt="" loading="lazy" decoding="async" />
-            <img className="cover intro__shadows" src={`${A}/intro/i02-sombras-shoji.webp`} alt="" loading="lazy" decoding="async" />
+            <Pic className="cover" src={`${A}/intro/i01-estancia-shoji.webp`} alt="" />
+            <Pic className="cover intro__shadows" src={`${A}/intro/i02-sombras-shoji.webp`} alt="" />
           </div>
           <p className="intro__kanji" aria-hidden="true" translate="no">縁</p>
           <div className="intro__text" data-reveal="">
@@ -130,32 +131,32 @@ export default function BlanchHome({ projects, services, secondaryProjects, post
           <span className="anchor intro__a1" data-thread="" />
           <span className="anchor intro__a2" data-thread="" />
           <figure className="intro__photo torn" data-reveal="">
-            <img src={`${A}/intro/i04-mesa-monitor.webp`} width={1536} height={1024} alt="Mesa baja sobre tatami con teclado, monitor apagado y piedra de tinta" loading="lazy" decoding="async" />
+            <Pic src={`${A}/intro/i04-mesa-monitor.webp`} width={1536} height={1024} alt="Mesa baja sobre tatami con teclado, monitor apagado y piedra de tinta" />
           </figure>
-          <img className="intro__suzuri" src={`${A}/intro/i03-suzuri-pincel.webp`} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          <Pic className="intro__suzuri" src={`${A}/intro/i03-suzuri-pincel.webp`} alt="" aria-hidden="true" />
         </section>
 
         {/* ── III · La senda (principios) ───────────── */}
         <section className="scene scene--path" id="enfoque" data-scene="path" data-steps={steps} data-key-at="0.66" data-tone="ink" style={{ "--steps": steps } as CSSProperties} aria-labelledby="enfoque-title">
           <div className="stage">
-            <img className="cover bg-path" src={`${A}/filosofia/p01-senda-torii.webp`} alt="" loading="lazy" decoding="async" />
-            <img className="cover mist" src={`${A}/filosofia/p04-niebla-bosque.webp`} alt="" loading="lazy" decoding="async" />
-            <img className="cover rays" src={`${A}/filosofia/p07-rayos-luz.webp`} alt="" loading="lazy" decoding="async" />
-            <img className="cover bamboo bamboo--mid bamboo--l" src={`${A}/filosofia/p02-bambu-medio.webp`} alt="" loading="lazy" decoding="async" />
-            <img className="cover bamboo bamboo--mid bamboo--r" src={`${A}/filosofia/p02-bambu-medio.webp`} alt="" loading="lazy" decoding="async" />
+            <Pic className="cover bg-path" src={`${A}/filosofia/p01-senda-torii.webp`} alt="" />
+            <Pic className="cover mist" src={`${A}/filosofia/p04-niebla-bosque.webp`} alt="" />
+            <Pic className="cover rays" src={`${A}/filosofia/p07-rayos-luz.webp`} alt="" />
+            <Pic className="cover bamboo bamboo--mid bamboo--l" src={`${A}/filosofia/p02-bambu-medio.webp`} alt="" />
+            <Pic className="cover bamboo bamboo--mid bamboo--r" src={`${A}/filosofia/p02-bambu-medio.webp`} alt="" />
             <span className="anchor anchor--vp" data-thread="" />
             <h2 id="enfoque-title" className="path__title">La senda<small>Cuatro principios, cuatro puertas.</small></h2>
             <ol className="gates">
               {PRINCIPLES.map(([title, text], i) => (
                 <li className="gate" key={title} style={{ "--i": i } as CSSProperties}>
-                  <img className="gate__torii" src={`${A}/filosofia/p05-torii-frontal.webp`} alt="" loading="lazy" decoding="async" />
+                  <Pic className="gate__torii" src={`${A}/filosofia/p05-torii-frontal.webp`} alt="" />
                   <div className="gate__text"><h3>{title}</h3><p>{text}</p></div>
                 </li>
               ))}
             </ol>
-            <img className="kitsune" src={`${A}/guardianes/k01-kitsune-piedra.webp`} alt="" loading="lazy" decoding="async" />
-            <img className="cover bamboo bamboo--near bamboo--l" src={`${A}/filosofia/p03-bambu-cercano.webp`} alt="" loading="lazy" decoding="async" />
-            <img className="cover bamboo bamboo--near bamboo--r" src={`${A}/filosofia/p03-bambu-cercano.webp`} alt="" loading="lazy" decoding="async" />
+            <Pic className="kitsune" src={`${A}/guardianes/k01-kitsune-piedra.webp`} alt="" />
+            <Pic className="cover bamboo bamboo--near bamboo--l" src={`${A}/filosofia/p03-bambu-cercano.webp`} alt="" />
+            <Pic className="cover bamboo bamboo--near bamboo--r" src={`${A}/filosofia/p03-bambu-cercano.webp`} alt="" />
             <div className="path__exit" />
           </div>
         </section>
@@ -165,12 +166,12 @@ export default function BlanchHome({ projects, services, secondaryProjects, post
           <div className="stage">
             {/* Placas gemelas: el mismo valle (REF01) y la misma vista mil años después (REF02) */}
             <div className="plate" data-pan>
-              <div className="layer"><img className="full" src={`${A}/transicion/ref01-valle.webp`} alt="" loading="lazy" decoding="async" /></div>
+              <div className="layer"><Pic className="full" src={`${A}/transicion/ref01-valle.webp`} alt="" /></div>
             </div>
             <div className="dusk" />
             <div className="plate plate--city" data-pan>
               <div className="layer">
-                <img className="full" src={`${A}/transicion/ref02-ciudad.webp`} alt="" loading="lazy" decoding="async" />
+                <Pic className="full" src={`${A}/transicion/ref02-ciudad.webp`} alt="" />
                 <span className="anchor" style={{ left: "29.6%", top: "41%" }} data-thread="light" />
               </div>
             </div>
@@ -181,7 +182,7 @@ export default function BlanchHome({ projects, services, secondaryProjects, post
         {/* ── V · El callejón (proyectos) ─────────────── */}
         <section className="scene scene--alley" id="proyectos" data-scene="alley" data-steps={signs.length} data-key-at="0.68" data-lead="0" data-tone="night" style={{ "--steps": signs.length } as CSSProperties} aria-labelledby="proyectos-title">
           <div className="stage">
-            <img className="cover bg-alley" src={`${A}/proyectos/j01-callejon.webp`} alt="" loading="lazy" decoding="async" />
+            <Pic className="cover bg-alley" src={`${A}/proyectos/j01-callejon.webp`} alt="" />
             <span className="anchor anchor--vp" data-thread="light" />
             <div className="alley__head">
               <h2 id="proyectos-title">En qué trabajo</h2>
@@ -189,7 +190,7 @@ export default function BlanchHome({ projects, services, secondaryProjects, post
             </div>
             {signs.map((sg, i) => (
               <article className={`sign${i === 0 ? " sign--main" : ""}`} key={sg.key} style={{ "--i": i, "--side": i % 2 ? 1 : -1 } as CSSProperties}>
-                <div className="sign__media"><img src={sg.art} alt="" loading="lazy" decoding="async" /></div>
+                <div className="sign__media"><Pic src={sg.art} alt="" /></div>
                 {sg.kicker && <p className="sign__status">{sg.kicker}</p>}
                 <h3>{sg.title}</h3>
                 {sg.text && <p className="sign__desc">{sg.text}</p>}
@@ -207,14 +208,14 @@ export default function BlanchHome({ projects, services, secondaryProjects, post
                   : <Link className="sign__link" href={sg.link.href}>{sg.link.label} →</Link>)}
               </article>
             ))}
-            <img className="cover alley__frame" src={`${A}/proyectos/j02-callejon-marco.webp`} alt="" loading="lazy" decoding="async" />
+            <Pic className="cover alley__frame" src={`${A}/proyectos/j02-callejon-marco.webp`} alt="" />
             <div className="rain rain--near" aria-hidden="true" />
           </div>
         </section>
 
         {/* ── Estación (qué hago) ─────────────────────── */}
         <section className="station" id="hago" data-tone="night" aria-labelledby="hago-title">
-          <img className="cover station__bg" src={`${A}/proyectos/j03-vapor.webp`} alt="" loading="lazy" decoding="async" />
+          <Pic className="cover station__bg" src={`${A}/proyectos/j03-vapor.webp`} alt="" />
           <span className="anchor anchor--margin" data-thread="light" />
           <div className="board" data-reveal="">
             <div className="board__head">
@@ -235,7 +236,7 @@ export default function BlanchHome({ projects, services, secondaryProjects, post
 
         {/* ── Escritorio (últimas ideas) ─────────────── */}
         <section className="desk" id="ideas" data-tone="night" aria-labelledby="ideas-title">
-          <img className="cover desk__bg" src={`${A}/proyectos/j09-tema-escritura.webp`} alt="" loading="lazy" decoding="async" />
+          <Pic className="cover desk__bg" src={`${A}/proyectos/j09-tema-escritura.webp`} alt="" />
           <span className="anchor anchor--margin" data-thread="light" />
           <div className="desk__head" data-reveal="">
             <h2 id="ideas-title">Últimas ideas</h2>
@@ -256,16 +257,16 @@ export default function BlanchHome({ projects, services, secondaryProjects, post
         <section className="scene scene--roof" id="contacto" data-scene="roof" data-stops="1" data-tone="night" aria-labelledby="contacto-title">
           <div className="stage">
             <div className="roof">
-              <img className="roof__bg" src={`${A}/contacto/c01-azotea.webp`} alt="" loading="lazy" decoding="async" />
-              <div className="roof__sunclip"><img className="roof__sun" src={`${A}/hero/h02-sol.webp`} alt="" loading="lazy" /></div>
+              <Pic className="roof__bg" src={`${A}/contacto/c01-azotea.webp`} alt="" />
+              <div className="roof__sunclip"><Pic className="roof__sun" src={`${A}/hero/h02-sol.webp`} alt="" /></div>
             </div>
-            <img className="roof__kitsune" src={`${A}/guardianes/k02-kitsune-neon.webp`} alt="" loading="lazy" decoding="async" />
-            <img className="roof__parapet" src={`${A}/contacto/c02-parapeto.webp`} alt="" loading="lazy" decoding="async" />
+            <Pic className="roof__kitsune" src={`${A}/guardianes/k02-kitsune-neon.webp`} alt="" />
+            <Pic className="roof__parapet" src={`${A}/contacto/c02-parapeto.webp`} alt="" />
             <div className="rain rain--near rain--soft" aria-hidden="true" />
             <div className="terminal">
               <div className="terminal__port" aria-hidden="true">
                 <span className="anchor" data-thread="light" />
-                <img src={`${A}/contacto/c03-puerto-red.webp`} alt="" loading="lazy" decoding="async" />
+                <Pic src={`${A}/contacto/c03-puerto-red.webp`} alt="" />
               </div>
               <h2 id="contacto-title">¿Hablamos?</h2>
               <dl>

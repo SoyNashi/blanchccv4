@@ -97,7 +97,10 @@ export function startEngine(): () => void {
     const mid = y + vh * 0.5;
     for (const s of scenes) {
       if (mid >= s.top && mid <= s.top + s.range + vh) current = s;
-      if (y + vh * 2 < s.top || y > s.top + s.range + vh * 2) continue; // fuera de alcance
+      // solo se pintan las escenas a menos de una pantalla (el resto: visibility hidden)
+      const near = y + vh * 1.2 > s.top && y < s.top + s.range + vh * 1.2;
+      if (near !== s.el.hasAttribute("data-near")) s.el.toggleAttribute("data-near", near);
+      if (!near) continue;
       const p = s.range > 0 ? clamp((y - s.top) / s.range) : 0;
       if (Math.abs(p - s.p) < 0.0004) continue;
       s.p = p;
@@ -138,11 +141,13 @@ export function startEngine(): () => void {
         el.style.setProperty("--o", o.toFixed(3));
         el.style.setProperty("--t", t.toFixed(3));
         el.toggleAttribute("data-far", t < 0.5);
+        el.toggleAttribute("data-hidden", o < 0.005);
       } else {
         const o = clamp(l * 5) * (1 - clamp((l - 0.88) / 0.12));
         el.style.setProperty("--l", l.toFixed(4));
         el.style.setProperty("--o", o.toFixed(3));
         el.toggleAttribute("data-far", o < 0.6);
+        el.toggleAttribute("data-hidden", o < 0.005);
       }
     });
   }
@@ -204,8 +209,29 @@ export function startEngine(): () => void {
     return best;
   }
 
+  // Precarga y decodifica las imágenes del tramo que se va a recorrer (y el siguiente),
+  // para que la animación no espere a la red ni a la decodificación.
+  const warmed = new WeakSet<Element>();
+  function warm(fromY: number, toY: number) {
+    const lo = Math.min(fromY, toY) - vh * 0.5, hi = Math.max(fromY, toY) + vh * 2.5;
+    const main = document.getElementById("contenido");
+    if (!main) return;
+    for (const block of Array.from(main.children) as HTMLElement[]) {
+      if (warmed.has(block)) continue;
+      const r = block.getBoundingClientRect(), top = r.top + window.scrollY;
+      if (top > hi || top + r.height < lo) continue;
+      warmed.add(block);
+      block.classList.add("is-warm"); // activa las texturas CSS de la escena
+      block.querySelectorAll("img").forEach((img) => {
+        if (img.loading === "lazy") img.loading = "eager";
+        img.decode?.().catch(() => undefined);
+      });
+    }
+  }
+
   function goTo(to: number) {
     const from = window.scrollY;
+    warm(from, to);
     const dist = Math.abs(to - from);
     if (dist < 2) return;
     const dur = clamp(650 + (dist / vh) * 380, 700, 2100);
@@ -371,7 +397,7 @@ export function startEngine(): () => void {
 
   function resizeCanvas() {
     if (!cv) return;
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    dpr = Math.min(window.devicePixelRatio || 1, vw < 700 ? 1 : 1.25);
     cv.width = Math.round(vw * dpr);
     cv.height = Math.round(vh * dpr);
   }
@@ -384,15 +410,17 @@ export function startEngine(): () => void {
       img.src = base + ".webp";
     }).catch(() => undefined);
   }
-  if (!reduced && ctx) {
-    const idleLoad = () => {
-      loadAtlas("petal", "/assets/hero/h10-petalos-sprites");
-      loadAtlas("leaf", "/assets/filosofia/p06-hojas-bambu-sprites");
-      loadAtlas("ink", "/assets/transicion/t08-tinta-pixeles-sprites");
-    };
-    const ric = (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
-    if (ric) ric(idleLoad); else window.setTimeout(idleLoad, 600);
-  }
+  // Sprites bajo demanda: pétalos tras la primera carga, hojas y tinta al acercarse a su escena
+  const ATLAS = { petal: "/assets/hero/h10-petalos-sprites", leaf: "/assets/filosofia/p06-hojas-bambu-sprites", ink: "/assets/transicion/t08-tinta-pixeles-sprites" } as const;
+  const requested = new Set<string>();
+  const need = (key: keyof typeof ATLAS) => { if (!reduced && ctx && !requested.has(key)) { requested.add(key); loadAtlas(key, ATLAS[key]); } };
+  const ric = (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
+  const afterLoad = () => {
+    need("petal");
+    warm(window.scrollY, window.scrollY + vh); // la escena siguiente, en segundo plano
+  };
+  if (document.readyState === "complete") (ric ? ric(afterLoad) : window.setTimeout(afterLoad, 300));
+  else window.addEventListener("load", () => (ric ? ric(afterLoad) : window.setTimeout(afterLoad, 300)), { once: true });
 
   const R = Math.random;
   function spawn(kind: Kind, fresh: boolean): Particle {
@@ -493,7 +521,8 @@ export function startEngine(): () => void {
         const name = cur ? cur.name : "";
         const p = cur ? cur.p : 0;
         if (name === "hero") { setMode("petals"); rainLevel = 0; }
-        else if (name === "path") { setMode("leaves"); rainLevel = 0; }
+        else if (name === "path") { setMode("leaves"); rainLevel = 0; need("ink"); }
+        if (name !== "hero" || (cur && cur.p > 0.3)) need("leaf");
         else if (name === "shift") {
           setMode("shift");
           rainLevel = clamp((p - 0.42) / 0.25);

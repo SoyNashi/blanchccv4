@@ -11,8 +11,9 @@ Tratamientos:
              configurables) + borde suavizado + limpieza del halo blanco.
   c2a      → "color a alfa" sobre blanco (tinta pura: sprites, pinceladas).
   lum      → máscara: negro = visible (alfa = 1 - luminancia).
-  screen   → fondo negro, se integra con mix-blend-mode: screen (sin alfa).
-  multiply → fondo blanco, se integra con mix-blend-mode: multiply (sin alfa).
+  glow     → elemento luminoso sobre negro: alfa = luminancia (sin mix-blend-mode, más fluido).
+  ink      → elemento oscuro sobre blanco: "color a alfa" (sin mix-blend-mode).
+Además de cada .webp se escribe un .avif (≈50 % menos peso) para <picture>.
   atlas    → como key/c2a y además recorta cada pieza en un atlas + JSON.
   soft     → fondo blanco con niebla: alfa suave según cercanía al blanco.
   frame    → marco con exterior blanco e interior negro: ambos transparentes.
@@ -31,44 +32,35 @@ A = {
  "h01-cielo":                ("hero", "opaque", 2400, {}),
  "h02-sol":                  ("hero", "key", 512, {}),
  "h03-nubes-oro":            ("hero", "key", 2400, {}),
- "h04-cordillera-lejana":    ("hero", "multiply", 2400, {}),
+ "h04-cordillera-lejana":    ("hero", "ink", 2400, {}),
  "h05-cordillera-media":     ("hero", "key", 1920, {"seeds": "top", "t": 244,
                                "erase": [(.695, 0, 1, .48)]}),        # quita el pino (choca con H09)
  "h06-valle-cercano":        ("hero", "key", 1920, {"seeds": "top", "t": 244}),
- "h07-niebla":               ("hero", "screen", 2400, {}),
- "h08-torii":                ("hero", "key", 800, {"holes": True, }),
+ "h07-niebla":               ("hero", "glow", 2400, {}),
  "h09-rama-cerezo":          ("hero", "key", 1280, {"holes": True, }),
  "h10-petalos-sprites":      ("hero", "atlas", 1536, {"mode": "key"}),
  "i01-estancia-shoji":       ("intro", "opaque", 1920, {}),
- "i02-sombras-shoji":        ("intro", "multiply", 1920, {}),
+ "i02-sombras-shoji":        ("intro", "ink", 1920, {}),
  "i03-suzuri-pincel":        ("intro", "key", 900, {}),
  "i04-mesa-monitor":         ("intro", "opaque", 1536, {}),
- "i05-cable-tatami":         ("intro", "opaque", 640, {}),
  "j01-callejon":             ("proyectos", "opaque", 1920, {}),
  "k01-kitsune-piedra":       ("guardianes", "key", 760, {}),
- "k02-kitsune-neon":         ("guardianes", "screen", 640, {}),
+ "k02-kitsune-neon":         ("guardianes", "glow", 640, {}),
  "p01-senda-torii":          ("filosofia", "opaque", 1920, {}),
  "p02-bambu-medio":          ("filosofia", "key", 1920, {"holes": True, "t": 240}),
  "p03-bambu-cercano":        ("filosofia", "key", 1920, {"holes": True, "t": 240}),
- "p04-niebla-bosque":        ("filosofia", "screen", 1920, {}),
+ "p04-niebla-bosque":        ("filosofia", "glow", 1920, {}),
  "p05-torii-frontal":        ("filosofia", "key", 1280, {"holes": True, }),
  "p06-hojas-bambu-sprites":  ("filosofia", "atlas", 1536, {"mode": "c2a"}),
- "p07-rayos-luz":            ("filosofia", "screen", 1920, {}),
- "t01-cielo-noche":          ("transicion", "opaque", 2400, {}),
- "t02-disco-led":            ("transicion", "screen", 512, {}),
- "t03-megaestructuras-lejanas": ("transicion", "key", 2400, {"erode": 2, "holes": True, "seeds": "tb", "t": 236}),
- "t04-ciudad-media":         ("transicion", "key", 2400, {"erode": 2, "holes": True, "seeds": "tb", "t": 236}),
- "t05-ciudad-cercana":       ("transicion", "key", 2400, {"erode": 2, "holes": True, "seeds": "tb", "t": 236}),
- "t06-puerta-hormigon":      ("transicion", "key", 800, {"holes": True, }),
- "t07-cables-primer-plano":  ("transicion", "key", 1280, {"holes": True, "t": 236}),
+ "p07-rayos-luz":            ("filosofia", "glow", 1920, {}),
  "t08-tinta-pixeles-sprites":("transicion", "atlas", 1536, {"mode": "c2a", "grid": (4, 4)}),
- "t09-smog-neon":            ("transicion", "screen", 2400, {}),
+ "ref01-valle-amanecer":     ("transicion", "opaque", 1920, {"name": "ref01-valle"}),
+ "ref02-valle-ciudad":       ("transicion", "opaque", 1920, {"name": "ref02-ciudad"}),
  "tx01-washi":               ("global", "opaque", 768, {}),
- "tx02-grano":               ("global", "opaque", 512, {}),
- "tx03-mascara-tinta-vertical": ("global", "lum", 512, {"png": True}),
- "tx04-pincelada":           ("global", "lum", 1024, {"png": True}),
- "tx05-borde-rasgado":       ("global", "key", 2048, {"seeds": "top"}),
- "tx06-lluvia":              ("global", "screen", 1024, {}),
+ "tx03-mascara-tinta-vertical": ("global", "lum", 512, {}),
+ "tx04-pincelada":           ("global", "lum", 640, {}),
+ "tx05-borde-rasgado":       ("global", "key", 1280, {"seeds": "top"}),
+ "tx06-lluvia":              ("global", "glow", 640, {}),
  "tx07-washi-oscuro":        ("global", "opaque", 768, {}),
  "j02-callejon-marco":       ("proyectos", "soft", 1920, {"lo": 120, "hi": 228, "fade": 0.78}),
  "j03-vapor":                ("proyectos", "opaque", 1280, {}),
@@ -79,12 +71,10 @@ A = {
  "j08-tema-senal":           ("proyectos", "opaque", 1280, {}),
  "j09-tema-escritura":       ("proyectos", "opaque", 1672, {}),
  "j10-marco-rotulo":         ("proyectos", "frame", 768, {}),
- "j11-linternas-sprites":    ("proyectos", "split", 1536, {"n": 3}),
  "c01-azotea":               ("contacto", "opaque", 1920, {}),
  "c02-parapeto":             ("contacto", "soft", 1920, {"lo": 215, "hi": 250}),
  "c03-puerto-red":           ("contacto", "key", 512, {}),
- "c04-gotas-cristal":        ("contacto", "screen", 1024, {}),
- "tx08-hanko":               ("global", "lum", 256, {"png": True, "invert": False}),
+ "c04-gotas-cristal":        ("contacto", "glow", 640, {}),
 }
 
 def find(stem):
@@ -164,9 +154,17 @@ for stem, (folder, mode, maxw, o) in A.items():
     os.makedirs(os.path.join(OUT, folder), exist_ok=True)
     im = fit(Image.open(p).convert("RGB"), maxw)
     rgb = np.asarray(im).astype(float)
-    dst = os.path.join(OUT, folder, stem + ".webp")
-    if mode in ("opaque", "screen", "multiply"):
-        im.save(dst, "WEBP", quality=82, method=6)
+    dst = os.path.join(OUT, folder, o.get("name", stem) + ".webp")
+    if mode == "opaque":
+        im.save(dst, "WEBP", quality=80, method=6)
+    elif mode == "glow":
+        a = rgb.max(2) / 255.0
+        a = np.clip((a - .02) / .98, 0, 1)
+        af = np.clip(a, 1e-3, 1)[..., None]
+        rgba(np.clip(rgb / af, 0, 255), a).save(dst, "WEBP", quality=82, method=6)
+    elif mode == "ink":
+        out, a = c2a(rgb)
+        rgba(out, a).save(dst, "WEBP", quality=82, method=6)
     elif mode == "key":
         out, a = key_white(rgb, o.get("t", 246), o.get("seeds", "all"), o.get("erase", ()), o.get("holes", False), o.get("erode", 0))
         rgba(out, a).save(dst, "WEBP", quality=84, method=6)
@@ -177,7 +175,7 @@ for stem, (folder, mode, maxw, o) in A.items():
             a = np.clip((a - .08) / .8, 0, 1)
         g = Image.fromarray(np.uint8(np.zeros_like(lum)), "L")
         m = Image.merge("RGBA", [g, g, g, Image.fromarray(np.uint8(a * 255))])
-        dst = dst.replace(".webp", ".png"); m.save(dst, optimize=True)
+        m.save(dst, "WEBP", quality=80, method=6)  # máscara: solo cuenta el alfa
     elif mode == "soft":
         lo, hi = o.get("lo", 205), o.get("hi", 248)
         m = rgb.min(2)
@@ -213,6 +211,8 @@ for stem, (folder, mode, maxw, o) in A.items():
         out, a = (key_white(rgb) if o["mode"] == "key" else c2a(rgb))
         img = rgba(out, a); img.save(dst, "WEBP", quality=84, method=6)
         report.append((stem, f"atlas {atlas(img, stem, folder, o.get('grid'))} piezas"))
+    if dst.endswith(".webp") and mode not in ("atlas",):
+        Image.open(dst).save(dst[:-5] + ".avif", "AVIF", quality=50, speed=6)
     kb = os.path.getsize(dst) // 1024
     report.append((stem, f"{mode} → {os.path.relpath(dst, OUT)} ({im.width}×{im.height}, {kb} KB)"))
 

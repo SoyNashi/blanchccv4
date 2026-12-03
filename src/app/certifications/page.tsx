@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import certifications from "@/data/certifications.json";
 import SiteNav from "@/components/blanch/site-nav";
+import Pic from "@/components/blanch/pic";
 import SiteFooter from "@/components/blanch/site-footer";
 
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ export default function CertificationsPage() {
       <SiteNav tone="night" />
       <main id="contenido">
         <header className="page-head">
-          <img className="page-head__bg" src="/assets/proyectos/j06-tema-seguridad.webp" alt="" />
+          <Pic className="page-head__bg" src="/assets/proyectos/j06-tema-seguridad.webp" alt="" priority />
           <div className="page-head__inner">
             <p className="label">Archivo · formación y aprendizaje</p>
             <h1>Seguir <em>aprendiendo.</em></h1>

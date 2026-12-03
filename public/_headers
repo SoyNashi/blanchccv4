@@ -1,0 +1,9 @@
+# Cabeceras para los recursos estáticos servidos por Cloudflare (Workers Assets).
+# Las imágenes cambian poco: una semana en caché del navegador y revalidación en segundo plano.
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/og.jpg
+  Cache-Control: public, max-age=604800
+# Los ficheros de Next con hash en el nombre son inmutables
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
