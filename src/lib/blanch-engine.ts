@@ -104,7 +104,6 @@ export function startEngine(): () => void {
       s.el.style.setProperty("--p", p.toFixed(4));
       if (s.pans.length) pan(s, p);
       if (s.name === "shift") shift(s, p);
-      if (s.name === "roof") s.el.dataset.phase = p < 0.5 ? "a" : "b"; // formación → contacto
       if (s.steps) steps(s, p);
     }
     return current;

@@ -52,7 +52,7 @@ type Props = {
   posts: Post[];
 };
 
-export default function BlanchHome({ projects, services, certifications, secondaryProjects, posts }: Props) {
+export default function BlanchHome({ projects, services, secondaryProjects, posts }: Props) {
   const published = posts.filter((p) => p.published);
   const postById = (id: string) => published.find((p) => p.id === id);
   const steps = PRINCIPLES.length;
@@ -163,26 +163,16 @@ export default function BlanchHome({ projects, services, certifications, seconda
         {/* ── IV · Mil años después ──────────────────── */}
         <section className="scene scene--shift" data-scene="shift" data-stops="0.62" data-tone="night" aria-label="Transición: el mismo valle, mil años después">
           <div className="stage">
+            {/* Placas gemelas: el mismo valle (REF01) y la misma vista mil años después (REF02) */}
             <div className="plate" data-pan>
-              <div className="layer"><img className="sky" src={`${A}/hero/h01-cielo.webp`} alt="" loading="lazy" /></div>
-              <div className="layer"><img className="sun" src={`${A}/hero/h02-sol.webp`} alt="" loading="lazy" /></div>
-              <div className="layer mult"><img className="wide" style={{ "--oy": "-26%" } as CSSProperties} src={`${A}/hero/h04-cordillera-lejana.webp`} alt="" loading="lazy" /></div>
-              <div className="layer"><img className="full" src={`${A}/hero/h05-cordillera-media.webp`} alt="" loading="lazy" /></div>
-              <div className="layer"><img className="full" style={{ "--oy": "18%" } as CSSProperties} src={`${A}/hero/h06-valle-cercano.webp`} alt="" loading="lazy" /></div>
+              <div className="layer"><img className="full" src={`${A}/transicion/ref01-valle.webp`} alt="" loading="lazy" decoding="async" /></div>
             </div>
             <div className="dusk" />
             <div className="plate plate--city" data-pan>
-              <div className="layer"><img className="sky" src={`${A}/transicion/t01-cielo-noche.webp`} alt="" loading="lazy" /></div>
-              <div className="layer layer--screen"><img className="sun led" src={`${A}/transicion/t02-disco-led.webp`} alt="" loading="lazy" /></div>
-              <div className="layer" style={{ "--y": -2 } as CSSProperties}><img className="full" style={{ "--oy": "-6%" } as CSSProperties} src={`${A}/transicion/t03-megaestructuras-lejanas.webp`} alt="" loading="lazy" /></div>
-              <div className="layer mist" style={{ "--y": -3 } as CSSProperties}><img className="full" src={`${A}/transicion/t09-smog-neon.webp`} alt="" loading="lazy" /></div>
-              <div className="layer" style={{ "--y": 3 } as CSSProperties}><img className="full" style={{ "--oy": "-6%" } as CSSProperties} src={`${A}/transicion/t04-ciudad-media.webp`} alt="" loading="lazy" /></div>
-              <div className="layer" style={{ "--y": 6 } as CSSProperties}><img className="full" style={{ "--oy": "11%" } as CSSProperties} src={`${A}/transicion/t05-ciudad-cercana.webp`} alt="" loading="lazy" /></div>
-              <div className="layer" style={{ "--y": 6 } as CSSProperties}>
-                <img className="gate-slot" src={`${A}/transicion/t06-puerta-hormigon.webp`} alt="" loading="lazy" />
-                <span className="anchor" style={{ left: "23.2%", top: "70.5%" }} data-thread="light" />
+              <div className="layer">
+                <img className="full" src={`${A}/transicion/ref02-ciudad.webp`} alt="" loading="lazy" decoding="async" />
+                <span className="anchor" style={{ left: "29.6%", top: "41%" }} data-thread="light" />
               </div>
-              <div className="layer layer--corner" style={{ "--y": -10, "--s": 0.2 } as CSSProperties}><img className="branch" src={`${A}/transicion/t07-cables-primer-plano.webp`} alt="" loading="lazy" /></div>
             </div>
             <p className="shift__caption"><span aria-hidden="true" translate="no" className="vert">千年後</span>El mismo lugar,<br />mil años después.</p>
           </div>
@@ -262,26 +252,12 @@ export default function BlanchHome({ projects, services, certifications, seconda
           </div>
         </section>
 
-        {/* ── VI · La azotea (formación → contacto) ──── */}
-        <section className="scene scene--roof" id="contacto" data-scene="roof" data-stops="0,1" data-tone="night" aria-labelledby="contacto-title">
+        {/* ── VI · La azotea (contacto) ──────────────── */}
+        <section className="scene scene--roof" id="contacto" data-scene="roof" data-stops="1" data-tone="night" aria-labelledby="contacto-title">
           <div className="stage">
             <div className="roof">
               <img className="roof__bg" src={`${A}/contacto/c01-azotea.webp`} alt="" loading="lazy" decoding="async" />
               <div className="roof__sunclip"><img className="roof__sun" src={`${A}/hero/h02-sol.webp`} alt="" loading="lazy" /></div>
-            </div>
-            <div className="ema-rack" aria-labelledby="formacion-title" id="formacion">
-              <h2 id="formacion-title">Formación</h2>
-              <div className="ema-rack__bar" aria-hidden="true" />
-              <ul className="ema">
-                {certifications.map((c, i) => (
-                  <li className="ema__tablet" key={c.id} style={{ "--r": `${[-3, 2, -1.5, 2.5][i % 4]}deg`, "--d": `${i * -1.3}s` } as CSSProperties}>
-                    <span className="ema__issuer">{c.issuer || "Formación"}</span>
-                    <span className="ema__name">{c.name}</span>
-                    <span className="ema__date">{c.date}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link className="more" href="/certifications">Ver toda la formación →</Link>
             </div>
             <img className="roof__kitsune" src={`${A}/guardianes/k02-kitsune-neon.webp`} alt="" loading="lazy" decoding="async" />
             <img className="roof__parapet" src={`${A}/contacto/c02-parapeto.webp`} alt="" loading="lazy" decoding="async" />
@@ -300,11 +276,9 @@ export default function BlanchHome({ projects, services, certifications, seconda
               <p className="terminal__cursor" aria-hidden="true">_</p>
             </div>
             <footer className="roof__foot">
-              <span className="hanko hanko--sm" aria-hidden="true" />
               <span>© {new Date().getFullYear()} Nil Blanch</span>
               <nav aria-label="Enlaces del pie">
                 <Link href="/blog">Blog</Link>
-                <Link href="/certifications">Formación</Link>
                 <a href="/rss.xml">RSS</a>
                 <a href="https://github.com/SoyNashi" target="_blank" rel="noreferrer">GitHub</a>
               </nav>

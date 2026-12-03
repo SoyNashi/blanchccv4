@@ -3,7 +3,6 @@ import Link from "next/link";
 export default function SiteFooter() {
   return (
     <footer className="footer">
-      <span className="hanko" aria-hidden="true" />
       <p className="footer__name">Blanch.cc</p>
       <p className="footer__text">Desarrollo páginas web y aplicaciones a medida. Diseño brutalista, software propio y tecnología que puedes entender, alojar y controlar.</p>
       <nav aria-label="Enlaces del pie">

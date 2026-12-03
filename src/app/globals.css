@@ -80,7 +80,7 @@ body.is-scrolled .nav::before { opacity: 1; }
 body[data-mode="night"] .nav, .nav[data-tone="night"] { color: var(--washi); }
 body[data-mode="night"] .nav::before, .nav[data-tone="night"]::before { background: linear-gradient(rgba(14,14,16,.92), rgba(14,14,16,.6) 60%, rgba(14,14,16,0)); }
 .nav__mark { display: flex; align-items: center; gap: .55rem; text-decoration: none; font: 800 1.05rem/1 var(--f-mincho); }
-.nav__mark svg { width: 1.35rem; height: 1.35rem; fill: var(--shu); }
+.nav__mark svg { width: 1.7rem; height: 1.7rem; fill: var(--shu); }
 .nav__links ul { display: flex; gap: clamp(.9rem, 2vw, 1.8rem); list-style: none; margin: 0; padding: 0; font-size: .92rem; }
 .nav__links a { text-decoration: none; padding: .35rem 0; }
 .nav__links a:hover { color: var(--shu); }
@@ -131,7 +131,7 @@ body[data-mode="night"] .nav__links a:hover, .nav[data-tone="night"] .nav__links
 .scene--path  { height: calc(100svh * (1 + var(--steps, 4))); background: #d6d0c0; }
 .scene--shift { height: 300svh; background: var(--sumi); }
 .scene--alley { height: calc(100svh * (1 + var(--steps, 4))); background: var(--sumi); }
-.scene--roof  { height: 200svh; background: var(--sumi); }
+.scene--roof  { height: 170svh; background: var(--sumi); }
 
 /* Placa 21:9 compartida por el valle y la ciudad: todas las capas usan el mismo lienzo. */
 .plate { position: absolute; left: 50%; top: 50%; width: var(--plate-w); aspect-ratio: 21 / 9;
@@ -147,7 +147,7 @@ body[data-mode="night"] .nav__links a:hover, .nav[data-tone="night"] .nav__links
 .wide { position: absolute; left: 0; top: var(--oy, 0); width: 100%; height: auto; }
 .clouds { left: 30%; width: 46%; --oy: -9%; opacity: .92; }
 .sky { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
-.sun { position: absolute; left: 60.7%; top: 48.5%; width: 6.7%; translate: -50% -50%; }
+.sun { position: absolute; left: 60.7%; top: 47%; width: 10.5%; translate: -50% -50%; }
 .sun.led { width: 8.2%; }
 .gate-slot { position: absolute; left: 23.2%; top: 66.6%; width: 10.5%; height: auto; translate: -50% 0; }
 .branch { position: absolute; right: 0; top: 0; width: 46%; height: auto; }
@@ -262,8 +262,8 @@ html:not(.engine-on) [data-reveal] { opacity: 1; transform: none; }
   position: absolute; left: 50%; top: 52%; z-index: 5;
   width: min(26rem, 84vw); max-height: 82svh; padding: .6rem .7rem 1.1rem;
   color: var(--night-text); background: rgba(10,10,13,.94);
-  border: solid transparent; border-width: 17px 19px 26px 19px;
-  border-image: url("/assets/proyectos/j10-marco-rotulo.webp") 101 146 188 148 / 17px 19px 26px 19px / 0 stretch;
+  border: 22px solid transparent;
+  border-image: url("/assets/proyectos/j10-marco-rotulo.webp") 41 44 47 44 / 22px / 0 round;
   box-shadow: 0 0 70px rgba(208,50,30,.2);
   transform: translate(-50%, -50%) translateX(calc(var(--side) * (2vw + var(--l) * var(--spread)))) translateY(calc((.5 - var(--l)) * -8svh)) scale(calc(.3 + var(--l) * .9));
   opacity: var(--o); will-change: transform, opacity; }
@@ -303,8 +303,8 @@ html:not(.engine-on) [data-reveal] { opacity: 1; transform: none; }
 .anchor--margin { right: 3.5%; top: 50%; }
 .station { place-items: center start; }
 .board { position: relative; width: min(46rem, 100%); padding: 1.6rem 1.8rem 1.4rem; background: rgba(8,8,10,.93);
-  border: solid transparent; border-width: 17px 19px 26px 19px;
-  border-image: url("/assets/proyectos/j10-marco-rotulo.webp") 101 146 188 148 / 17px 19px 26px 19px / 0 stretch;
+  border: 22px solid transparent;
+  border-image: url("/assets/proyectos/j10-marco-rotulo.webp") 41 44 47 44 / 22px / 0 round;
   box-shadow: 0 0 90px rgba(208,50,30,.22); }
 .board::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
   background: radial-gradient(circle, rgba(0,0,0,.55) 1px, transparent 1.4px) 0 0 / 4px 4px; }
@@ -351,34 +351,12 @@ html:not(.engine-on) [data-reveal] { opacity: 1; transform: none; }
   .note h3 { font-size: 1.1rem; }
 }
 
-/* Azotea · formación (tablillas ema en el santuario) y contacto */
-.ema-rack { position: absolute; left: var(--pad); top: 15svh; z-index: 7; width: min(44rem, calc(100vw - 2.5rem));
-  opacity: calc(1 - var(--p) * 2.4); transform: translateY(calc(var(--p) * -5svh)); }
-.ema-rack h2 { font-size: clamp(2.3rem, 4.6vw, 3.8rem); color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,.8); margin-bottom: 1.2rem; }
-.ema-rack__bar { height: 10px; border-radius: 2px; background: linear-gradient(#5a3d22, #2e1f12); box-shadow: 0 6px 14px rgba(0,0,0,.5); }
-.ema { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem clamp(.8rem, 2vw, 1.6rem); padding-left: .4rem; }
-.ema__tablet { position: relative; width: clamp(8.4rem, 14vw, 11rem); aspect-ratio: 5 / 4; margin-top: 2.2rem; padding: 1.5rem .8rem .7rem;
-  display: grid; align-content: center; justify-items: center; gap: .25rem; text-align: center; color: #2a1a0c;
-  background: repeating-linear-gradient(92deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px), linear-gradient(#d8b27a, #b98a51);
-  clip-path: polygon(50% 0, 100% 24%, 100% 100%, 0 100%, 0 24%);
-  transform-origin: 50% -2.2rem; transform: rotate(var(--r)); animation: ema-sway 6s ease-in-out infinite alternate; animation-delay: var(--d); }
-.ema__tablet::before { content: ""; position: absolute; left: 50%; top: 12%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #3a2613; }
-.ema li::after { content: ""; }
-.ema { position: relative; }
-.ema__issuer { font: .66rem/1.2 var(--f-dot); color: #7a1c10; }
-.ema__name { font: 800 clamp(.82rem, 1.2vw, .98rem)/1.2 var(--f-mincho); }
-.ema__date { font: .66rem/1 var(--f-dot); color: #5b3f22; }
-@keyframes ema-sway { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
-.ema-rack .more { margin-top: 1.4rem; }
-.scene--roof[data-phase="b"] .ema-rack, .scene--roof:not([data-phase="b"]) .terminal { pointer-events: none; }
-.terminal { opacity: clamp(0, calc((var(--p) - .5) * 2.4), 1); transform: translateY(calc((1 - var(--p)) * 4svh)); }
-
 /* VI · La azotea */
 .roof { position: absolute; left: 50%; top: 50%; width: max(100vw, calc(100svh * 16 / 9)); aspect-ratio: 16 / 9; translate: -50% -50%;
   transform: scale(calc(1.06 - var(--p) * .06)); }
 .roof__bg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .roof__sunclip { position: absolute; inset: 0 0 49% 0; overflow: hidden; }
-.roof__sun { position: absolute; left: 63%; bottom: 0; width: 7%; height: auto;
+.roof__sun { position: absolute; left: 61%; bottom: 0; width: 11%; height: auto;
   transform: translateY(calc((1 - var(--p)) * 110%)); }
 .roof__kitsune { position: absolute; right: 4vw; bottom: 16svh; height: min(36svh, 22rem); width: auto; z-index: 4; mix-blend-mode: screen; animation: flicker 6s steps(1) infinite; }
 @keyframes flicker { 0%, 100% { opacity: 1; } 41% { opacity: .55; } 42% { opacity: 1; } 77% { opacity: .8; } 78% { opacity: 1; } }
@@ -390,7 +368,6 @@ html:not(.engine-on) [data-reveal] { opacity: 1; transform: none; }
 .roof__foot nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-left: auto; }
 .roof__foot a { text-decoration: none; }
 .roof__foot a:hover { color: var(--washi); }
-.hanko--sm { width: 1.3rem; height: 1.3rem; }
 .terminal { position: absolute; left: var(--pad); bottom: calc(14svh + 2rem); z-index: 7; width: min(29rem, calc(100vw - 2.5rem));
   padding: 1.5rem 1.6rem 1.2rem; color: var(--washi); background: rgba(10,10,14,.86); border-top: 2px solid var(--shu);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -433,8 +410,8 @@ html:not(.engine-on) [data-reveal] { opacity: 1; transform: none; }
 /* Blog · índice */
 .feature { display: grid; gap: 1rem; margin: 0 auto 4rem; max-width: var(--max); padding: 1.6rem 1.8rem 1.9rem; text-decoration: none;
   background: rgba(10,10,13,.92);
-  border: solid transparent; border-width: 17px 19px 26px 19px;
-  border-image: url("/assets/proyectos/j10-marco-rotulo.webp") 101 146 188 148 / 17px 19px 26px 19px / 0 stretch;
+  border: 22px solid transparent;
+  border-image: url("/assets/proyectos/j10-marco-rotulo.webp") 41 44 47 44 / 22px / 0 round;
   box-shadow: 0 0 80px rgba(208,50,30,.16); transition: box-shadow .4s; }
 .feature:hover { box-shadow: 0 0 110px rgba(208,50,30,.28); }
 .feature__meta { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; font: .78rem/1.4 var(--f-dot); color: var(--cyan); }
@@ -583,9 +560,5 @@ html:not(.engine-on) [data-reveal] { opacity: 1; transform: none; }
   .rain, .intro__shadows, .roof__kitsune, .terminal__cursor { animation: none; }
   [data-reveal] { opacity: 1; transform: none; transition: none; }
   .particles { display: none; }
-  .ema__tablet { animation: none; }
-  .ema-rack { position: relative; left: auto; top: auto; opacity: 1; transform: none; padding: 12svh var(--pad) 0; }
-  .terminal { opacity: 1; transform: none; }
-  .scene--roof .stage { height: auto; min-height: 100svh; padding-bottom: 50svh; }
   [data-reveal].board .board__rows li { opacity: 1; transform: none; }
 }

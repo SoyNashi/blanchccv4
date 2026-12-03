@@ -196,7 +196,10 @@ for stem, (folder, mode, maxw, o) in A.items():
         lab, _ = ndi.label(dark)
         c = lab[h // 2, w // 2]
         if c: a[ndi.binary_dilation(lab == c, iterations=2)] = 0
-        rgba(out, a).save(dst, "WEBP", quality=86, method=6)
+        # recorte al contorno exterior del marco (sin margen transparente) para usarlo como border-image
+        rows = np.nonzero(a[:, w // 2] > .5)[0]; cols = np.nonzero(a[h // 2] > .5)[0]
+        img = rgba(out, a).crop((int(cols.min()), int(rows.min()), int(cols.max()) + 1, int(rows.max()) + 1))
+        img.save(dst, "WEBP", quality=88, method=6)
     elif mode == "split":
         n = o["n"]; lum = rgb.max(2) > 30
         cols = np.nonzero(lum.any(0))[0]
