@@ -9,7 +9,8 @@ import { SITE, sellerLd, annualPerMonth, annualSaving, contactHref, getTemplate,
 
 type Params = { slug: string };
 
-export const dynamicParams = false;
+// Sin dynamicParams = false: en Cloudflare (OpenNext con caché «dummy») las páginas
+// pregeneradas no se leen de caché y se renderizan al vuelo; los slugs desconocidos dan notFound().
 export function generateStaticParams(): Params[] {
   return templates.map((t) => ({ slug: t.slug }));
 }
