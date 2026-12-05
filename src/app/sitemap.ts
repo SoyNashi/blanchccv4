@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: baseUrl,
-      lastModified: new Date('2024-01-01'),
+      lastModified: new Date('2026-12-05'),
       changeFrequency: 'weekly' as const,
       priority: 1,
     },

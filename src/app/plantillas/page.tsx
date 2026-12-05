@@ -8,8 +8,8 @@ import TemplateMock from "@/components/plantillas/template-mock";
 import { SITE, sellerLd, annualPerMonth, annualSaving, contactHref, faq, money, pricing, savingPct, steps, templates } from "@/lib/templates";
 
 const URL = `${SITE}/plantillas`;
-const TITLE = `Plantillas web en alquiler desde ${money(annualPerMonth)} €/mes con hosting incluido`;
-const DESCRIPTION = `Webs de diseño propio listas para tu negocio, adaptadas a tu marca. ${money(pricing.monthly.price)} €/mes con hosting, SSL, seguridad y mantenimiento incluidos. Plan anual con 2 meses gratis.`;
+const TITLE = `Plantillas web en alquiler desde ${money(annualPerMonth)} €/mes`;
+const DESCRIPTION = `Webs de diseño propio adaptadas a tu marca por ${money(pricing.monthly.price)} €/mes, con hosting, SSL y mantenimiento incluidos. Plan anual con 2 meses gratis.`;
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Blanch.cc` },

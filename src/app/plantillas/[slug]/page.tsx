@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!t) return {};
   const url = `${SITE}/plantillas/${t.slug}`;
   const title = `Plantilla web ${t.name} para ${t.sector.toLowerCase()} · ${money(pricing.monthly.price)} €/mes`;
-  const description = `${t.description} Hosting, SSL y mantenimiento incluidos por ${money(pricing.monthly.price)} €/mes o ${money(pricing.annual.price)} €/año.`;
+  const description = `${t.tagline} Diseño adaptado a tu marca, con hosting, SSL y mantenimiento incluidos desde ${money(annualPerMonth)} €/mes.`;
   const image = t.image ? abs(t.image) : "/og.jpg";
   return {
     title: { absolute: `${title} | Blanch.cc` },

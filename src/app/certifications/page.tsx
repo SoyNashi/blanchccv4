@@ -6,8 +6,9 @@ import Pic from "@/components/blanch/pic";
 import SiteFooter from "@/components/blanch/site-footer";
 
 export const metadata: Metadata = {
-  title: "Certificaciones | Nil Blanch",
-  description: "Formación y certificaciones técnicas de Nil Blanch.",
+  title: "Certificaciones",
+  description: "Formación y certificaciones técnicas de Nil Blanch: desarrollo web, cloud, redes y seguridad.",
+  openGraph: { title: "Certificaciones · Nil Blanch", url: "https://blanch.cc/certifications", images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
   alternates: { canonical: "https://blanch.cc/certifications" },
 };
 
