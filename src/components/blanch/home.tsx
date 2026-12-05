@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import HomeEngine from "./home-engine";
 import Pic from "./pic";
 import SiteNav from "./site-nav";
+import HomeVending from "@/components/plantillas/home-vending";
 import type { Certification, Post, Project, SecondaryProject, Service } from "./types";
 
 // Todo el contenido vive dentro del mundo ilustrado: rótulos, panel de estación, notas y tablillas ema.
@@ -234,6 +235,9 @@ export default function BlanchHome({ projects, services, secondaryProjects, post
           </div>
         </section>
 
+        {/* ── Máquina expendedora (plantillas en alquiler) ── */}
+        <HomeVending />
+
         {/* ── Escritorio (últimas ideas) ─────────────── */}
         <section className="desk" id="ideas" data-tone="night" aria-labelledby="ideas-title">
           <Pic className="cover desk__bg" src={`${A}/proyectos/j09-tema-escritura.webp`} alt="" />
@@ -279,6 +283,7 @@ export default function BlanchHome({ projects, services, secondaryProjects, post
             <footer className="roof__foot">
               <span>© {new Date().getFullYear()} Nil Blanch</span>
               <nav aria-label="Enlaces del pie">
+                <Link href="/plantillas">Plantillas</Link>
                 <Link href="/blog">Blog</Link>
                 <a href="/rss.xml">RSS</a>
                 <a href="https://github.com/SoyNashi" target="_blank" rel="noreferrer">GitHub</a>

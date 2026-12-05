@@ -1,0 +1,170 @@
+{
+  "pricing": {
+    "currency": "EUR",
+    "taxNote": "Precios sin IVA",
+    "billing": {
+      "company": "Blau360",
+      "url": "https://blau360.com",
+      "note": "La facturación y el cobro los gestiona Blau360 (blau360.com)."
+    },
+    "monthly": {
+      "price": 19,
+      "label": "Mensual",
+      "note": "Sin permanencia. Cancelas cuando quieras."
+    },
+    "annual": {
+      "price": 190,
+      "label": "Anual",
+      "badge": "2 meses gratis",
+      "note": "Un solo pago al año y la personalización inicial más barata."
+    },
+    "setup": {
+      "price": 149,
+      "annualPrice": 99,
+      "label": "Personalización inicial",
+      "note": "Pago único al empezar.",
+      "includes": [
+        "Tu logo, tus colores y tus tipografías",
+        "Tus textos e imágenes colocados y optimizados",
+        "Ajuste de secciones a tu negocio",
+        "Conexión de tu dominio y correo de contacto",
+        "Alta en Google Search Console y mapa del sitio"
+      ]
+    },
+    "includes": [
+      "Hosting en Cloudflare, rápido en toda Europa",
+      "Certificado SSL y HTTPS siempre activos",
+      "Actualizaciones y parches de seguridad",
+      "Copias de seguridad",
+      "SEO técnico de base: metadatos, datos estructurados y velocidad",
+      "Analítica sin cookies, sin banners molestos",
+      "Un cambio pequeño al mes incluido",
+      "Soporte por correo en menos de 48 h"
+    ],
+    "extras": [
+      {
+        "name": "Página adicional",
+        "price": "49 €"
+      },
+      {
+        "name": "Sección a medida",
+        "price": "desde 79 €"
+      },
+      {
+        "name": "Idioma adicional",
+        "price": "89 €"
+      },
+      {
+        "name": "Cambios fuera del plan",
+        "price": "35 €/h"
+      }
+    ],
+    "delivery": "Online en 5 días laborables desde que tengo tus textos e imágenes.",
+    "contact": "nil@blanch.cc"
+  },
+  "steps": [
+    {
+      "title": "Eliges",
+      "text": "Abres las demos, navegas como un visitante más y te quedas con la que encaja con tu negocio."
+    },
+    {
+      "title": "Me lo cuentas",
+      "text": "Me escribes por correo con tu logo, colores, textos e imágenes. Si no los tienes claros, te ayudo a ordenarlos."
+    },
+    {
+      "title": "La adapto",
+      "text": "La personalizo a tu marca, conecto tu dominio y la dejo lista para Google."
+    },
+    {
+      "title": "Publicada",
+      "text": "Tu web en línea. Del hosting, la seguridad y el mantenimiento me encargo yo cada mes."
+    }
+  ],
+  "faq": [
+    {
+      "q": "¿Cómo se contrata?",
+      "a": "Por correo electrónico: escríbeme a nil@blanch.cc indicando la plantilla y el plan. Te respondo con los detalles, y la facturación y el cobro los gestiona Blau360 (blau360.com)."
+    },
+    {
+      "q": "¿Qué incluye exactamente la cuota mensual?",
+      "a": "El alojamiento, el certificado SSL, las actualizaciones de seguridad, las copias de seguridad, la analítica sin cookies, un cambio pequeño al mes y soporte por correo. Tú no tienes que preocuparte por nada técnico."
+    },
+    {
+      "q": "¿Quién me factura?",
+      "a": "Blau360 (blau360.com) emite la factura y gestiona el cobro de la cuota y de la personalización inicial. Recibirás una factura por cada pago."
+    },
+    {
+      "q": "¿Hay permanencia?",
+      "a": "En el plan mensual, no: puedes cancelar cuando quieras con aviso de 15 días. El plan anual se paga por adelantado y a cambio te ahorras dos meses y parte de la personalización inicial."
+    },
+    {
+      "q": "¿El dominio está incluido?",
+      "a": "El dominio es tuyo y queda a tu nombre. Si ya lo tienes, lo conecto; si no, te ayudo a registrarlo (suele costar entre 10 y 15 € al año)."
+    },
+    {
+      "q": "¿Mis textos e imágenes son míos?",
+      "a": "Sí. Todo el contenido que aportes es tuyo y te lo entrego cuando quieras. Lo que alquilas es el diseño y el servicio: si un día te vas, te llevas tu contenido y tu dominio."
+    },
+    {
+      "q": "¿Puedo cambiar de plantilla más adelante?",
+      "a": "Sí. Pasar tu contenido a otra plantilla del catálogo se cobra como una nueva personalización inicial con un 50 % de descuento."
+    },
+    {
+      "q": "¿Y si necesito algo que la plantilla no tiene?",
+      "a": "Se puede añadir como extra: páginas adicionales, secciones a medida u otro idioma. Si lo que necesitas es una web única, también hago desarrollo a medida."
+    }
+  ],
+  "templates": [
+    {
+      "slug": "kissa",
+      "name": "Kissa",
+      "kanji": "喫茶",
+      "order": 1,
+      "featured": true,
+      "sector": "Hostelería",
+      "tagline": "Para cafeterías, bares y restaurantes con personalidad.",
+      "headline": "Café de barrio, hecho con calma",
+      "description": "Una web cálida y editorial para locales de hostelería: carta legible en el móvil, horarios siempre a la vista y reservas a un toque.",
+      "longDescription": [
+        "Kissa nace de las cafeterías de barrio japonesas: sitios pequeños donde cada detalle está pensado. La portada abre con una foto grande del local y lo que de verdad busca quien entra: horario, dirección y cómo reservar.",
+        "La carta se organiza por secciones y se lee cómoda en el móvil, sin PDF que descargar. Puedes marcar platos de temporada, alérgenos y precios, y cambiarlos cuando quieras con el cambio mensual incluido."
+      ],
+      "style": "Editorial cálido",
+      "layout": "split",
+      "palette": {
+        "bg": "#F3EBDD",
+        "ink": "#2B1D14",
+        "accent": "#C0532B"
+      },
+      "idealFor": [
+        "Cafeterías",
+        "Restaurantes",
+        "Bares de tapas",
+        "Panaderías"
+      ],
+      "features": [
+        "Carta digital por secciones con alérgenos",
+        "Horario y estado «abierto ahora»",
+        "Botón de reserva por WhatsApp, teléfono o enlace",
+        "Galería del local y de los platos",
+        "Mapa y cómo llegar",
+        "Datos estructurados de restaurante para Google"
+      ],
+      "pages": [
+        "Inicio",
+        "Carta",
+        "El local",
+        "Reservas",
+        "Contacto"
+      ],
+      "previewUrl": "",
+      "image": "",
+      "keywords": [
+        "web para cafetería",
+        "web para restaurante",
+        "plantilla web hostelería",
+        "carta digital restaurante"
+      ]
+    }
+  ]
+}

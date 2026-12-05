@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import posts from '@/data/posts'
+import { templates } from '@/lib/templates'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://blanch.cc'
@@ -40,6 +41,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/plantillas`,
+      lastModified: new Date('2026-12-05'),
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    },
+    ...templates.map((t) => ({
+      url: `${baseUrl}/plantillas/${t.slug}`,
+      lastModified: new Date('2026-12-05'),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
     {
       url: `${baseUrl}/certifications`,
       lastModified: new Date('2024-01-01'),
