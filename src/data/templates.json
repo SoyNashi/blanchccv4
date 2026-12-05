@@ -233,6 +233,7 @@
       "previewUrl": "https://hinode.blanch.cc",
       "kitUrl": "https://hinode.blanch.cc/#kit",
       "image": "/assets/coleccion/hinode.webp",
+      "imageRatio": "1895 / 994",
       "thumb": "/assets/coleccion/hinode-960.webp",
       "ogImage": "/assets/coleccion/hinode-og.jpg",
       "keywords": [

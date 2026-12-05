@@ -19,7 +19,7 @@ export default function TemplateMock({ t, chrome = true, priority, small, classN
           <span translate="no">{host}</span>
         </div>
       )}
-      <div className="mock__screen" aria-hidden="true">
+      <div className="mock__screen" aria-hidden="true" style={shot ? { aspectRatio: t.imageRatio || "16 / 9" } : undefined}>
         {shot ? (
           /^https?:/.test(shot)
             ? <img className="mock__shot" src={shot} alt="" loading={priority ? "eager" : "lazy"} decoding="async" />

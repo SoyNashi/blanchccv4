@@ -41,6 +41,8 @@ export type SiteTemplate = {
   image?: string;
   /** Versión ligera de la captura para miniaturas (≈960 px). */
   thumb?: string;
+  /** Proporción de la captura («ancho / alto», p. ej. «1920 / 1080») para mostrarla entera, sin recortes. */
+  imageRatio?: string;
   /** Imagen 1200×630 para redes sociales. */
   ogImage?: string;
   keywords?: string[];
