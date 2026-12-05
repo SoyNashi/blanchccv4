@@ -232,7 +232,9 @@
       ],
       "previewUrl": "https://hinode.blanch.cc",
       "kitUrl": "https://hinode.blanch.cc/#kit",
-      "image": "",
+      "image": "/assets/coleccion/hinode.webp",
+      "thumb": "/assets/coleccion/hinode-960.webp",
+      "ogImage": "/assets/coleccion/hinode-og.jpg",
       "keywords": [
         "web para profesor de idiomas",
         "web profesor particular",

@@ -544,7 +544,7 @@ html:not(.engine-on) [data-reveal] { opacity: 1; transform: none; }
 .mock__bar i:first-child { background: var(--shu); }
 .mock__bar span { margin: 0 auto; padding: .3cqw 3cqw; font: 1.7cqw/1.4 var(--f-dot); color: #8d877c; background: rgba(255,255,255,.05); border-radius: 99px; transform: translateX(-3cqw); }
 .mock__screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg); }
-.mock__shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.mock__shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
 .mk { position: absolute; inset: 0; padding: 0 5cqw; color: var(--ink); font-family: var(--f-gothic); }
 .mk span, .mk em, .mk i { display: block; font-style: normal; }
 .mk__nav { display: flex; align-items: center; gap: 3cqw; height: 9cqw; }

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const url = `${SITE}/coleccion/${t.slug}`;
   const title = `${t.name} · diseño web para ${t.sector.toLowerCase()}`;
   const description = `${t.tagline} Diseño adaptado a tu marca, con hosting, SSL y mantenimiento incluidos por ${money(pricing.monthly.price)} €/mes.`;
-  const image = t.image ? abs(t.image) : "/og.jpg";
+  const image = t.ogImage ? abs(t.ogImage) : t.image ? abs(t.image) : "/og.jpg";
   return {
     title: { absolute: `${title} | Blanch.cc` },
     description,
@@ -57,7 +57,7 @@ export default async function TemplatePage({ params }: { params: Promise<Params>
       {
         "@type": "Product", "@id": `${url}#product`, name: `Diseño web ${t.name}`, url,
         description: [t.description, ...t.longDescription].join(" "),
-        image: abs(t.image || "/og.jpg"), category: `Diseño web · ${t.sector}`,
+        image: abs(t.ogImage || t.image || "/og.jpg"), category: `Diseño web · ${t.sector}`,
         brand: { "@type": "Brand", name: "Blanch.cc" }, keywords: t.keywords?.join(", "),
         audience: { "@type": "BusinessAudience", audienceType: t.idealFor.join(", ") },
         offers: [offer("Plan mensual", pricing.monthly.price, "MON"), offer("Plan anual", pricing.annual.price, "ANN"), offer(pricing.setup.label, pricing.setup.price)],
@@ -191,7 +191,7 @@ export default async function TemplatePage({ params }: { params: Promise<Params>
             {others.map((o) => (
               <li key={o.slug}>
                 <Link href={`/coleccion/${o.slug}`} className="tpl-mini__card">
-                  <TemplateMock t={o} chrome={false} />
+                  <TemplateMock t={o} chrome={false} small />
                   <span><b translate="no">{o.name}</b>{o.sector}</span>
                 </Link>
               </li>

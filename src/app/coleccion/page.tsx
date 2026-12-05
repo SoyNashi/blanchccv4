@@ -102,7 +102,7 @@ export default function ColeccionPage() {
               <li key={t.slug}>
                 <article className="tpl-card" style={{ "--ac": t.palette.accent } as CSSProperties}>
                   <Link href={`/coleccion/${t.slug}`} className="tpl-card__media" tabIndex={-1} aria-hidden="true">
-                    <TemplateMock t={t} priority={i < 2} />
+                    <TemplateMock t={t} small priority={i < 2} />
                   </Link>
                   <div className="tpl-card__body">
                     <p className="tpl-card__kanji" aria-hidden="true" translate="no">{t.kanji}</p>

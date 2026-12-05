@@ -2,11 +2,12 @@ import type { CSSProperties } from "react";
 import Pic from "@/components/blanch/pic";
 import type { SiteTemplate } from "@/lib/templates";
 
-type Props = { t: SiteTemplate; chrome?: boolean; priority?: boolean; className?: string };
+type Props = { t: SiteTemplate; chrome?: boolean; priority?: boolean; small?: boolean; className?: string };
 
 /** Miniatura de una plantilla. Usa la captura si existe; si no, dibuja en CSS una maqueta
  *  con la paleta y la composición de la plantilla (escala sola gracias a container queries). */
-export default function TemplateMock({ t, chrome = true, priority, className = "" }: Props) {
+export default function TemplateMock({ t, chrome = true, priority, small, className = "" }: Props) {
+  const shot = (small && t.thumb) || t.image;
   const style = { "--bg": t.palette.bg, "--ink": t.palette.ink, "--ac": t.palette.accent, "--soft": t.palette.soft || t.palette.accent } as CSSProperties;
   const host = `${t.slug}.blanch.cc`;
   const [first, ...rest] = t.headline.split(" ");
@@ -19,10 +20,10 @@ export default function TemplateMock({ t, chrome = true, priority, className = "
         </div>
       )}
       <div className="mock__screen" aria-hidden="true">
-        {t.image ? (
-          /^https?:/.test(t.image)
-            ? <img className="mock__shot" src={t.image} alt="" loading={priority ? "eager" : "lazy"} decoding="async" />
-            : <Pic className="mock__shot" src={t.image} alt="" priority={priority} />
+        {shot ? (
+          /^https?:/.test(shot)
+            ? <img className="mock__shot" src={shot} alt="" loading={priority ? "eager" : "lazy"} decoding="async" />
+            : <Pic className="mock__shot" src={shot} alt="" priority={priority} />
         ) : (
           <div className={`mk mk--${t.layout}`}>
             <div className="mk__nav"><b translate="no">{t.name}</b><span /><span /><span /><em /></div>

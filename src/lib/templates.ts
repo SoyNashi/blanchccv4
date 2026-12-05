@@ -39,6 +39,10 @@ export type SiteTemplate = {
   previewUrl?: string;
   /** Captura opcional (ruta en /public o URL). Si falta se dibuja una maqueta con la paleta. */
   image?: string;
+  /** Versión ligera de la captura para miniaturas (≈960 px). */
+  thumb?: string;
+  /** Imagen 1200×630 para redes sociales. */
+  ogImage?: string;
   keywords?: string[];
 };
 

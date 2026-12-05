@@ -39,7 +39,7 @@ export default function HomeVending() {
           {items.map((t, i) => (
             <li key={t.slug} style={{ "--i": i } as CSSProperties}>
               <Link className="slot" href={`/coleccion/${t.slug}`} aria-label={`${t.name}: ${t.tagline} Desde ${money(pricing.monthly.price)} € al mes.`}>
-                <TemplateMock t={t} chrome={false} className="slot__mock" />
+                <TemplateMock t={t} chrome={false} small className="slot__mock" />
                 <span className="slot__name" translate="no">{t.name}</span>
                 <span className="slot__sector">{t.sector}</span>
                 <span className="slot__tag" aria-hidden="true"><i />{money(pricing.monthly.price)}€<small>/mes</small></span>
