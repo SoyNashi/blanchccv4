@@ -1,7 +1,7 @@
 import data from "@/data/templates.json";
 
-export type TemplatePalette = { bg: string; ink: string; accent: string };
-export type TemplateLayout = "split" | "editorial" | "centered" | "grid";
+export type TemplatePalette = { bg: string; ink: string; accent: string; soft?: string };
+export type TemplateLayout = "split" | "editorial" | "centered" | "grid" | "ink";
 
 export type SiteTemplate = {
   slug: string;

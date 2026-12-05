@@ -25,14 +25,14 @@
       "note": "Pago único al empezar.",
       "includes": [
         "Tu logo, tus colores y tus tipografías",
-        "Tus textos e imágenes colocados y optimizados",
-        "Ajuste de secciones a tu negocio",
-        "Conexión de tu dominio y correo de contacto",
-        "Alta en Google Search Console y mapa del sitio"
+        "Tus productos o servicios en lugar de los de la demo",
+        "Tus fotografías e imágenes, tratadas para que encajen con el diseño",
+        "Textos adaptados a tu negocio",
+        "Publicación con tu dominio y alta en Google Search Console"
       ]
     },
     "includes": [
-      "Hosting en Cloudflare, rápido en toda Europa",
+      "Hosting incluido: la web vive en mi infraestructura y la gestiono yo",
       "Certificado SSL y HTTPS siempre activos",
       "Actualizaciones y parches de seguridad",
       "Copias de seguridad",
@@ -59,35 +59,35 @@
         "price": "35 €/h"
       }
     ],
-    "delivery": "Online en 5 días laborables desde que tengo tus textos e imágenes.",
+    "delivery": "Online en 5 días laborables desde que tengo tu marca, tus productos y tus imágenes.",
     "contact": "nil@blanch.cc"
   },
   "steps": [
     {
       "title": "Eliges",
-      "text": "Abres las demos, navegas como un visitante más y te quedas con la que encaja con tu negocio."
+      "text": "Abres la demo de cada diseño, la recorres como un visitante más y te quedas con el que encaja con tu proyecto."
     },
     {
-      "title": "Me lo cuentas",
-      "text": "Me escribes por correo con tu logo, colores, textos e imágenes. Si no los tienes claros, te ayudo a ordenarlos."
+      "title": "Me escribes",
+      "text": "Por correo me envías tu logo, tus colores, tus productos o servicios y tus imágenes."
     },
     {
-      "title": "La adapto",
-      "text": "La personalizo a tu marca, conecto tu dominio y la dejo lista para Google."
+      "title": "Lo hago tuyo",
+      "text": "Convierto el diseño a tu gusto: tu marca, tu producto y tus imágenes, cuidando cada detalle como en una pieza a medida."
     },
     {
-      "title": "Publicada",
-      "text": "Tu web en línea. Del hosting, la seguridad y el mantenimiento me encargo yo cada mes."
+      "title": "Publicado",
+      "text": "Tu web en línea. El hosting, la seguridad y el mantenimiento corren de mi cuenta: tú no tienes que contratar ni tocar nada técnico."
     }
   ],
   "faq": [
     {
       "q": "¿Cómo se contrata?",
-      "a": "Por correo electrónico: escríbeme a nil@blanch.cc indicando la plantilla y el plan. Te respondo con los detalles, y la facturación y el cobro los gestiona Blau360 (blau360.com)."
+      "a": "Por correo electrónico: escríbeme a nil@blanch.cc indicando el diseño y el plan. Te respondo con los detalles. La facturación y el cobro los gestiona Blau360 (blau360.com)."
     },
     {
       "q": "¿Qué incluye exactamente la cuota mensual?",
-      "a": "El alojamiento, el certificado SSL, las actualizaciones de seguridad, las copias de seguridad, la analítica sin cookies, un cambio pequeño al mes y soporte por correo. Tú no tienes que preocuparte por nada técnico."
+      "a": "El alojamiento en mi infraestructura, el certificado SSL, las actualizaciones de seguridad, las copias de seguridad, la analítica sin cookies, un cambio pequeño al mes y soporte por correo. Tú no tienes que preocuparte por nada técnico."
     },
     {
       "q": "¿Quién me factura?",
@@ -98,72 +98,83 @@
       "a": "En el plan mensual, no: puedes cancelar cuando quieras con aviso de 15 días. El plan anual se paga por adelantado y a cambio te ahorras dos meses y parte de la personalización inicial."
     },
     {
-      "q": "¿El dominio está incluido?",
-      "a": "El dominio es tuyo y queda a tu nombre. Si ya lo tienes, lo conecto; si no, te ayudo a registrarlo (suele costar entre 10 y 15 € al año)."
+      "q": "¿Tengo que contratar hosting o dominio?",
+      "a": "Hosting no: la web vive en mi infraestructura y me encargo yo de todo lo técnico. Si ya tienes un dominio, lo configuro para que apunte a tu web; si no, te indico cuál registrar y lo dejo conectado."
     },
     {
-      "q": "¿Mis textos e imágenes son míos?",
-      "a": "Sí. Todo el contenido que aportes es tuyo y te lo entrego cuando quieras. Lo que alquilas es el diseño y el servicio: si un día te vas, te llevas tu contenido y tu dominio."
+      "q": "¿Qué parte es mía?",
+      "a": "Tus textos, tus imágenes, tus productos y tu dominio son tuyos y te los entrego cuando quieras. Lo que alquilas es el diseño y el servicio: el diseño sigue siendo obra mía y no se puede copiar ni trasladar a otro alojamiento."
     },
     {
-      "q": "¿Puedo cambiar de plantilla más adelante?",
-      "a": "Sí. Pasar tu contenido a otra plantilla del catálogo se cobra como una nueva personalización inicial con un 50 % de descuento."
+      "q": "¿Puedo cambiar de diseño más adelante?",
+      "a": "Sí. Pasar tu marca y tu contenido a otro diseño de la colección se cobra como una nueva personalización inicial con un 50 % de descuento."
     },
     {
-      "q": "¿Y si necesito algo que la plantilla no tiene?",
-      "a": "Se puede añadir como extra: páginas adicionales, secciones a medida u otro idioma. Si lo que necesitas es una web única, también hago desarrollo a medida."
+      "q": "¿Y si necesito algo que el diseño no tiene?",
+      "a": "Se puede añadir como extra: páginas adicionales, secciones a medida u otro idioma. Si lo que necesitas es una web única, también hago diseño y desarrollo a medida."
     }
   ],
   "templates": [
     {
-      "slug": "kissa",
-      "name": "Kissa",
-      "kanji": "喫茶",
+      "slug": "hinode",
+      "name": "Hinode",
+      "kanji": "日の出",
       "order": 1,
       "featured": true,
-      "sector": "Hostelería",
-      "tagline": "Para cafeterías, bares y restaurantes con personalidad.",
-      "headline": "Café de barrio, hecho con calma",
-      "description": "Una web cálida y editorial para locales de hostelería: carta legible en el móvil, horarios siempre a la vista y reservas a un toque.",
+      "sector": "Profesores y formación",
+      "tagline": "Para quien enseña y quiere que su web se recuerde.",
+      "headline": "Aprender es más divertido",
+      "description": "Una web de tinta y acuarela para profesores y escuelas: tu retrato sale como el sol entre montañas, los titulares se escriben a pincel y los pétalos caen mientras el alumno descubre tus clases.",
       "longDescription": [
-        "Kissa nace de las cafeterías de barrio japonesas: sitios pequeños donde cada detalle está pensado. La portada abre con una foto grande del local y lo que de verdad busca quien entra: horario, dirección y cómo reservar.",
-        "La carta se organiza por secciones y se lee cómoda en el móvil, sin PDF que descargar. Puedes marcar platos de temporada, alérgenos y precios, y cambiarlos cuando quieras con el cambio mensual incluido."
+        "Hinode («salida del sol») nace de un proyecto real: la web de una profesora de japonés nacida en Tokio. La idea era que la primera impresión no fuera una foto de stock y un botón, sino una escena: papel, niebla, cordilleras de tinta y un sol que es el propio retrato de quien enseña, asomando entre las montañas mientras dos ramas de cerezo florecen.",
+        "Detrás de la escena hay una página pensada para convertir. Explica el enfoque de las clases, muestra los deberes entre sesiones como pequeñas misiones, deja que el alumno simule su plan de 12 semanas según su nivel, presenta al profesor con su historia y cierra con una tabla de precios por paquetes, el plan más popular destacado y las condiciones de reserva y reembolso claras.",
+        "Todo el movimiento está cuidado al detalle: cinco planos con parallax que responden al scroll, al ratón y a la inclinación del móvil; kanji que se escriben con una máscara de cerdas de pincel; palabras destacadas con un marcador de pincel rosa y pétalos con física que esquivan el cursor. Y nada de eso pesa: imágenes en AVIF y WebP con carga progresiva, respeto al ahorro de datos y una versión tranquila para quien prefiere movimiento reducido.",
+        "Al adaptarla a tu proyecto, el retrato puede ser tu foto o tu producto, el rosa sakura pasa a ser tu color y los kanji se sustituyen por los símbolos que tengan sentido para ti. Brilla especialmente en idiomas, cultura japonesa, artes marciales, yoga, ceremonia del té, caligrafía o cerámica, pero funciona para cualquier profesional que enseñe."
       ],
-      "style": "Editorial cálido",
-      "layout": "split",
+      "style": "Tinta, papel y sakura",
+      "layout": "ink",
       "palette": {
-        "bg": "#F3EBDD",
-        "ink": "#2B1D14",
-        "accent": "#C0532B"
+        "bg": "#FBFAF8",
+        "ink": "#202020",
+        "accent": "#AD352D",
+        "soft": "#DB5B7F"
       },
       "idealFor": [
-        "Cafeterías",
-        "Restaurantes",
-        "Bares de tapas",
-        "Panaderías"
+        "Profesores de idiomas",
+        "Clases particulares online",
+        "Coaches y mentores",
+        "Escuelas de artes japonesas"
       ],
       "features": [
-        "Carta digital por secciones con alérgenos",
-        "Horario y estado «abierto ahora»",
-        "Botón de reserva por WhatsApp, teléfono o enlace",
-        "Galería del local y de los platos",
-        "Mapa y cómo llegar",
-        "Datos estructurados de restaurante para Google"
+        "Escena de portada en cinco planos con parallax de scroll, ratón e inclinación del móvil",
+        "Tu retrato o tu producto como el sol que sale entre las montañas",
+        "Kanji y titulares que se escriben a pincel",
+        "Pétalos con física que esquivan el cursor y siguen el gesto",
+        "Deberes entre clases presentados como misiones",
+        "Simulador interactivo del plan de 12 semanas por nivel",
+        "Tabla de precios por paquetes con ahorro y plan destacado",
+        "Condiciones de reserva, cambios y reembolsos",
+        "Imágenes AVIF y WebP con carga progresiva y miniatura borrosa",
+        "Movimiento reducido y navegación con teclado"
       ],
       "pages": [
-        "Inicio",
-        "Carta",
-        "El local",
-        "Reservas",
-        "Contacto"
+        "Portada",
+        "Enfoque",
+        "Deberes",
+        "Plan de estudio",
+        "Sobre ti",
+        "Precios",
+        "Condiciones",
+        "Pie y contacto"
       ],
       "previewUrl": "",
       "image": "",
       "keywords": [
-        "web para cafetería",
-        "web para restaurante",
-        "plantilla web hostelería",
-        "carta digital restaurante"
+        "web para profesor de idiomas",
+        "web profesor particular",
+        "diseño web clases online",
+        "web para academia de japonés",
+        "diseño web estilo japonés"
       ]
     }
   ]

@@ -15,6 +15,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // La sección se llamó «plantillas» un día: redirección permanente a «colección»
+  async redirects() {
+    return [
+      { source: '/plantillas', destination: '/coleccion', permanent: true },
+      { source: '/plantillas/:slug', destination: '/coleccion/:slug', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import SiteNav from "@/components/blanch/site-nav";
 import SiteFooter from "@/components/blanch/site-footer";
-import TemplateMock from "@/components/plantillas/template-mock";
+import TemplateMock from "@/components/coleccion/template-mock";
 import { SITE, sellerLd, annualPerMonth, annualSaving, contactHref, getTemplate, money, pricing, savingPct, templates } from "@/lib/templates";
 
 type Params = { slug: string };
@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const t = getTemplate(slug);
   if (!t) return {};
-  const url = `${SITE}/plantillas/${t.slug}`;
-  const title = `Plantilla web ${t.name} para ${t.sector.toLowerCase()} · ${money(pricing.monthly.price)} €/mes`;
+  const url = `${SITE}/coleccion/${t.slug}`;
+  const title = `${t.name} · diseño web para ${t.sector.toLowerCase()}`;
   const description = `${t.tagline} Diseño adaptado a tu marca, con hosting, SSL y mantenimiento incluidos desde ${money(annualPerMonth)} €/mes.`;
   const image = t.image ? abs(t.image) : "/og.jpg";
   return {
@@ -31,10 +31,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     alternates: { canonical: url },
     openGraph: {
       type: "website", locale: "es_ES", url, siteName: "Blanch.cc",
-      title: `${t.name} · plantilla web para ${t.sector.toLowerCase()}`, description,
-      images: [{ url: image, width: 1200, height: 630, alt: `Plantilla web ${t.name}` }],
+      title: `${t.name} · diseño web para ${t.sector.toLowerCase()}`, description,
+      images: [{ url: image, width: 1200, height: 630, alt: `Diseño web ${t.name}` }],
     },
-    twitter: { card: "summary_large_image", title: `${t.name} · plantilla web`, description, images: [image] },
+    twitter: { card: "summary_large_image", title: `${t.name} · diseño web de autor`, description, images: [image] },
   };
 }
 
@@ -43,7 +43,7 @@ export default async function TemplatePage({ params }: { params: Promise<Params>
   const t = getTemplate(slug);
   if (!t) notFound();
 
-  const url = `${SITE}/plantillas/${t.slug}`;
+  const url = `${SITE}/coleccion/${t.slug}`;
   const others = templates.filter((x) => x.slug !== t.slug).slice(0, 3);
   const offer = (name: string, price: number, unitCode?: string) => ({
     "@type": "Offer", name, url, price, priceCurrency: pricing.currency, availability: "https://schema.org/InStock",
@@ -54,9 +54,9 @@ export default async function TemplatePage({ params }: { params: Promise<Params>
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product", "@id": `${url}#product`, name: `Plantilla web ${t.name}`, url,
+        "@type": "Product", "@id": `${url}#product`, name: `Diseño web ${t.name}`, url,
         description: [t.description, ...t.longDescription].join(" "),
-        image: abs(t.image || "/og.jpg"), category: `Plantillas web · ${t.sector}`,
+        image: abs(t.image || "/og.jpg"), category: `Diseño web · ${t.sector}`,
         brand: { "@type": "Brand", name: "Blanch.cc" }, keywords: t.keywords?.join(", "),
         audience: { "@type": "BusinessAudience", audienceType: t.idealFor.join(", ") },
         offers: [offer("Plan mensual", pricing.monthly.price, "MON"), offer("Plan anual", pricing.annual.price, "ANN"), offer(pricing.setup.label, pricing.setup.price)],
@@ -65,7 +65,7 @@ export default async function TemplatePage({ params }: { params: Promise<Params>
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Inicio", item: SITE },
-          { "@type": "ListItem", position: 2, name: "Plantillas", item: `${SITE}/plantillas` },
+          { "@type": "ListItem", position: 2, name: "Colección", item: `${SITE}/coleccion` },
           { "@type": "ListItem", position: 3, name: t.name, item: url },
         ],
       },
@@ -74,7 +74,7 @@ export default async function TemplatePage({ params }: { params: Promise<Params>
   const accent = { "--ac": t.palette.accent } as CSSProperties;
 
   return (
-    <div className="page bl" data-page="plantilla" style={accent}>
+    <div className="page bl" data-page="diseno" style={accent}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a className="skip" href="#contenido">Saltar al contenido</a>
       <SiteNav tone="night" />
@@ -83,19 +83,19 @@ export default async function TemplatePage({ params }: { params: Promise<Params>
           <div className="tpl-hero__copy">
             <nav className="crumbs" aria-label="Migas de pan">
               <Link href="/">Inicio</Link><span aria-hidden="true">/</span>
-              <Link href="/plantillas">Plantillas</Link><span aria-hidden="true">/</span>
+              <Link href="/coleccion">Colección</Link><span aria-hidden="true">/</span>
               <span aria-current="page" translate="no">{t.name}</span>
             </nav>
-            <p className="label">Plantilla · {t.sector}</p>
+            <p className="label">Colección · {t.sector}</p>
             <h1><span translate="no">{t.name}</span><span className="tpl-hero__kanji" aria-hidden="true" translate="no">{t.kanji}</span></h1>
             <p className="tpl-hero__lede">{t.tagline} {t.description}</p>
             <div className="tpl-hero__actions">
               {t.previewUrl
                 ? <a className="btn" href={t.previewUrl} target="_blank" rel="noopener">Abrir la demo ↗</a>
                 : <span className="btn btn--off" aria-disabled="true">Demo en preparación</span>}
-              <a className="btn btn--ghost" href={contactHref(`Plantilla ${t.name}`)}>La quiero</a>
+              <a className="btn btn--ghost" href={contactHref(`Diseño ${t.name}`)}>La quiero</a>
             </div>
-            <p className="tpl-hero__meta">{t.style} · {t.pages.length} páginas · desde {money(annualPerMonth)} €/mes</p>
+            <p className="tpl-hero__meta">{t.style} · {t.pages.length} secciones · desde {money(annualPerMonth)} €/mes</p>
           </div>
           <div className="tpl-hero__media">
             {t.previewUrl
@@ -116,7 +116,7 @@ export default async function TemplatePage({ params }: { params: Promise<Params>
             </section>
             <section className="tpl-detail__duo">
               <div>
-                <h2>Páginas</h2>
+                <h2>Secciones</h2>
                 <ol className="pages">{t.pages.map((p) => <li key={p}>{p}</li>)}</ol>
               </div>
               <div>
@@ -143,19 +143,19 @@ export default async function TemplatePage({ params }: { params: Promise<Params>
             <p className="price-card__setup">
               Personalización inicial: {money(pricing.setup.price)} € · {money(pricing.setup.annualPrice)} € con el plan anual
             </p>
-            <a className="btn btn--block" href={contactHref(`Plantilla ${t.name} · plan anual`)}>Quiero {t.name}</a>
-            <a className="price-card__alt" href={contactHref(`Plantilla ${t.name} · plan mensual`)}>Prefiero el plan mensual</a>
+            <a className="btn btn--block" href={contactHref(`Diseño ${t.name} · plan anual`)}>Quiero {t.name}</a>
+            <a className="price-card__alt" href={contactHref(`Diseño ${t.name} · plan mensual`)}>Prefiero el plan mensual</a>
             <p className="price-card__fine">{pricing.taxNote}. {pricing.delivery} {pricing.billing.note}</p>
-            <Link className="price-card__link" href="/plantillas#precios">Qué incluye la cuota →</Link>
+            <Link className="price-card__link" href="/coleccion#precios">Qué incluye la cuota →</Link>
           </aside>
         </div>
 
         {others.length > 0 && <section className="wrap tpl-section" aria-labelledby="otras-title">
-          <div className="tpl-section__head"><h2 id="otras-title">Otras plantillas</h2><Link className="more" href="/plantillas">Ver el catálogo →</Link></div>
+          <div className="tpl-section__head"><h2 id="otras-title">Otras piezas</h2><Link className="more" href="/coleccion">Ver la colección →</Link></div>
           <ul className="tpl-mini">
             {others.map((o) => (
               <li key={o.slug}>
-                <Link href={`/plantillas/${o.slug}`} className="tpl-mini__card">
+                <Link href={`/coleccion/${o.slug}`} className="tpl-mini__card">
                   <TemplateMock t={o} chrome={false} />
                   <span><b translate="no">{o.name}</b>{o.sector}</span>
                 </Link>

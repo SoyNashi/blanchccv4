@@ -7,10 +7,11 @@ type Props = { t: SiteTemplate; chrome?: boolean; priority?: boolean; className?
 /** Miniatura de una plantilla. Usa la captura si existe; si no, dibuja en CSS una maqueta
  *  con la paleta y la composición de la plantilla (escala sola gracias a container queries). */
 export default function TemplateMock({ t, chrome = true, priority, className = "" }: Props) {
-  const style = { "--bg": t.palette.bg, "--ink": t.palette.ink, "--ac": t.palette.accent } as CSSProperties;
+  const style = { "--bg": t.palette.bg, "--ink": t.palette.ink, "--ac": t.palette.accent, "--soft": t.palette.soft || t.palette.accent } as CSSProperties;
   const host = `${t.slug}.blanch.cc`;
+  const [first, ...rest] = t.headline.split(" ");
   return (
-    <div className={`mock${chrome ? " mock--chrome" : ""} ${className}`} style={style} role="img" aria-label={`Vista previa de la plantilla ${t.name}`}>
+    <div className={`mock${chrome ? " mock--chrome" : ""} ${className}`} style={style} role="img" aria-label={`Vista previa del diseño ${t.name}`}>
       {chrome && (
         <div className="mock__bar" aria-hidden="true">
           <i /><i /><i />
@@ -44,6 +45,20 @@ export default function TemplateMock({ t, chrome = true, priority, className = "
               <>
                 <div className="mk__center"><p className="mk__k">{t.sector}</p><strong className="mk__h">{t.headline}</strong><span className="mk__l" /><em className="mk__btn" /></div>
                 <div className="mk__cards"><span /><span /><span /></div>
+              </>
+            )}
+            {t.layout === "ink" && (
+              <>
+                <div className="mk__ink">
+                  <p className="mk__k">{t.sector}</p>
+                  <strong className="mk__h">{first} <em>{rest.join(" ")}</em></strong>
+                  <em className="mk__btn" />
+                </div>
+                <div className="mk__scene">
+                  <i className="mk__sun" />
+                  <span className="mk__far" /><span className="mk__mid" />
+                  <span className="mk__twig" /><span className="mk__bloom" />
+                </div>
               </>
             )}
             {t.layout === "grid" && (

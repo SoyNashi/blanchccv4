@@ -8,7 +8,7 @@ export default function SiteFooter() {
       <nav aria-label="Enlaces del pie">
         <ul>
           <li><Link href="/">Inicio</Link></li>
-          <li><Link href="/plantillas">Plantillas web</Link></li>
+          <li><Link href="/coleccion">Colección</Link></li>
           <li><Link href="/blog">Blog</Link></li>
           <li><Link href="/certifications">Formación</Link></li>
           <li><a href="/rss.xml">RSS</a></li>

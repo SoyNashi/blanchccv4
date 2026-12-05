@@ -42,13 +42,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/plantillas`,
+      url: `${baseUrl}/coleccion`,
       lastModified: new Date('2026-12-05'),
       changeFrequency: 'weekly' as const,
       priority: 0.9,
     },
     ...templates.map((t) => ({
-      url: `${baseUrl}/plantillas/${t.slug}`,
+      url: `${baseUrl}/coleccion/${t.slug}`,
       lastModified: new Date('2026-12-05'),
       changeFrequency: 'monthly' as const,
       priority: 0.8,

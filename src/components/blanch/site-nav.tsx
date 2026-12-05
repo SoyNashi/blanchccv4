@@ -7,7 +7,7 @@ const LINKS: [string, string][] = [
   ["/#enfoque", "Enfoque"],
   ["/#proyectos", "Proyectos"],
   ["/#hago", "Qué hago"],
-  ["/plantillas", "Plantillas"],
+  ["/coleccion", "Colección"],
   ["/blog", "Blog"],
   ["/#contacto", "Contacto"],
 ];
