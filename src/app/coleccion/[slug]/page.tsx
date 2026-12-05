@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import SiteNav from "@/components/blanch/site-nav";
 import SiteFooter from "@/components/blanch/site-footer";
 import TemplateMock from "@/components/coleccion/template-mock";
-import { SITE, sellerLd, annualPerMonth, annualSaving, contactHref, getTemplate, money, pricing, savingPct, templates } from "@/lib/templates";
+import { SITE, sellerLd, annualSaving, contactHref, getTemplate, money, pricing, savingPct, templates } from "@/lib/templates";
 
 type Params = { slug: string };
 
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!t) return {};
   const url = `${SITE}/coleccion/${t.slug}`;
   const title = `${t.name} · diseño web para ${t.sector.toLowerCase()}`;
-  const description = `${t.tagline} Diseño adaptado a tu marca, con hosting, SSL y mantenimiento incluidos desde ${money(annualPerMonth)} €/mes.`;
+  const description = `${t.tagline} Diseño adaptado a tu marca, con hosting, SSL y mantenimiento incluidos por ${money(pricing.monthly.price)} €/mes.`;
   const image = t.image ? abs(t.image) : "/og.jpg";
   return {
     title: { absolute: `${title} | Blanch.cc` },
@@ -88,15 +88,16 @@ export default async function TemplatePage({ params }: { params: Promise<Params>
               <span aria-current="page" translate="no">{t.name}</span>
             </nav>
             <p className="label">Colección · {t.sector}</p>
-            <h1><span translate="no">{t.name}</span><span className="tpl-hero__kanji" aria-hidden="true" translate="no">{t.kanji}</span></h1>
-            <p className="tpl-hero__lede">{t.tagline} {t.description}</p>
+            <h1><span translate="no">{t.name}</span><span className="tpl-hero__kanji" translate="no"><span aria-hidden="true">{t.kanji}</span>{t.meaning && <small> ({t.meaning})</small>}</span></h1>
+            <p className="tpl-hero__lede">{t.tagline}</p>
             <div className="tpl-hero__actions">
               {t.previewUrl
                 ? <a className="btn" href={t.previewUrl} target="_blank" rel="noopener">Abrir la demo ↗</a>
                 : <span className="btn btn--off" aria-disabled="true">Demo en preparación</span>}
+              {t.kitUrl && <a className="btn btn--ghost" href={t.kitUrl} target="_blank" rel="noopener">Ver los elementos ↗</a>}
               <a className="btn btn--ghost" href={contactHref(`Diseño ${t.name}`)}>La quiero</a>
             </div>
-            <p className="tpl-hero__meta">{t.style} · {t.pages.length} secciones · desde {money(annualPerMonth)} €/mes</p>
+            <p className="tpl-hero__meta">{t.style} · {t.pages.length} secciones</p>
           </div>
           <div className="tpl-hero__media">
             {t.previewUrl
@@ -110,23 +111,56 @@ export default async function TemplatePage({ params }: { params: Promise<Params>
             <section aria-labelledby="sobre-title">
               <h2 id="sobre-title">Sobre {t.name}</h2>
               {t.longDescription.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+              <p className="tpl-for"><b>Para quién:</b> {t.idealFor.join(", ").toLowerCase()}.</p>
             </section>
-            <section aria-labelledby="incluye-title">
-              <h2 id="incluye-title">Qué trae</h2>
-              <ul className="checks checks--2">{t.features.map((f) => <li key={f}>{f}</li>)}</ul>
-            </section>
+
+            {(t.mood || t.colors?.length || t.fonts?.length) && (
+              <section aria-labelledby="estilo-title">
+                <h2 id="estilo-title">Estilo</h2>
+                {t.mood && <p><b className="tpl-k">Ambiente</b> {t.mood}</p>}
+                {t.colors?.length ? (
+                  <ul className="colors" aria-label="Colores">
+                    {t.colors.map((c) => (
+                      <li key={c.hex}><span style={{ background: c.hex }} /><b>{c.name}</b><code>{c.hex}</code></li>
+                    ))}
+                  </ul>
+                ) : null}
+                {t.fonts?.length ? (
+                  <dl className="fonts">
+                    {t.fonts.map((f) => <div key={f.name}><dt translate="no">{f.name}</dt><dd>{f.role}</dd></div>)}
+                  </dl>
+                ) : null}
+                {t.details?.length ? <ul className="checks">{t.details.map((x) => <li key={x}>{x}</li>)}</ul> : null}
+              </section>
+            )}
+
+            {t.animations?.length ? (
+              <section aria-labelledby="anim-title">
+                <h2 id="anim-title">Animaciones</h2>
+                <ul className="checks checks--2">{t.animations.map((x) => <li key={x}>{x}</li>)}</ul>
+              </section>
+            ) : null}
+
+            {t.features?.length ? (
+              <section aria-labelledby="incluye-title">
+                <h2 id="incluye-title">Qué trae</h2>
+                <ul className="checks checks--2">{t.features.map((f) => <li key={f}>{f}</li>)}</ul>
+              </section>
+            ) : null}
+
             <section className="tpl-detail__duo">
               <div>
-                <h2>Secciones</h2>
+                <h2>Secciones incluidas</h2>
                 <ol className="pages">{t.pages.map((p) => <li key={p}>{p}</li>)}</ol>
               </div>
               <div>
-                <h2>Ideal para</h2>
-                <ul className="tags tags--lg">{t.idealFor.map((x) => <li key={x}>{x}</li>)}</ul>
-                <div className="swatches" aria-label="Paleta de la demo">
-                  {Object.entries(t.palette).map(([k, c]) => <span key={k} style={{ background: c }} title={c} />)}
-                  <small>Paleta de la demo · se adapta a tu marca</small>
-                </div>
+                {t.tech?.length ? (<><h2>Técnica</h2><ul className="checks">{t.tech.map((x) => <li key={x}>{x}</li>)}</ul></>) : null}
+                {t.customization?.length ? (
+                  <div className="tpl-custom">
+                    <h2>Qué personalizo</h2>
+                    <ul className="tags tags--lg">{t.customization.map((x) => <li key={x}>{x}</li>)}</ul>
+                  </div>
+                ) : null}
               </div>
             </section>
           </div>

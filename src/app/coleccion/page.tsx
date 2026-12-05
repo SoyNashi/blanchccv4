@@ -5,10 +5,10 @@ import SiteNav from "@/components/blanch/site-nav";
 import SiteFooter from "@/components/blanch/site-footer";
 import Pic from "@/components/blanch/pic";
 import TemplateMock from "@/components/coleccion/template-mock";
-import { SITE, sellerLd, annualPerMonth, annualSaving, contactHref, faq, money, pricing, savingPct, steps, templates } from "@/lib/templates";
+import { SITE, sellerLd, annualSaving, contactHref, faq, money, pricing, savingPct, steps, templates } from "@/lib/templates";
 
 const URL = `${SITE}/coleccion`;
-const TITLE = `Diseños web de autor en alquiler desde ${money(annualPerMonth)} €/mes`;
+const TITLE = `Diseños web de autor en alquiler · ${money(pricing.monthly.price)} €/mes`;
 const DESCRIPTION = `Webs de diseño propio adaptadas a tu marca por ${money(pricing.monthly.price)} €/mes, con hosting, SSL y mantenimiento incluidos. Plan anual con 2 meses gratis.`;
 
 export const metadata: Metadata = {
@@ -152,8 +152,8 @@ export default function ColeccionPage() {
               <article className="plan plan--hi">
                 <p className="plan__badge">{pricing.annual.badge}</p>
                 <p className="plan__name">{pricing.annual.label}</p>
-                <p className="plan__price"><b>{money(annualPerMonth)} €</b><span>/mes</span></p>
-                <p className="plan__note">{money(pricing.annual.price)} € al año · ahorras {money(annualSaving)} € ({savingPct} %). {pricing.annual.note}</p>
+                <p className="plan__price"><b>{money(pricing.annual.price)} €</b><span>/año</span></p>
+                <p className="plan__note">Ahorras {money(annualSaving)} € ({savingPct} %). {pricing.annual.note}</p>
                 <p className="plan__setup">+ <s>{money(pricing.setup.price)} €</s> {money(pricing.setup.annualPrice)} € de personalización inicial</p>
                 <a className="btn" href={contactHref("Colección · plan anual")}>Quiero el plan anual</a>
               </article>

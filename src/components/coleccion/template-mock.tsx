@@ -51,7 +51,7 @@ export default function TemplateMock({ t, chrome = true, priority, className = "
               <>
                 <div className="mk__ink">
                   <p className="mk__k">{t.sector}</p>
-                  <strong className="mk__h">{first} <em>{rest.join(" ")}</em></strong>
+                  <strong className="mk__h">{[first, rest[0]].join(" ")} <em>{rest.slice(1).join(" ")}</em></strong>
                   <em className="mk__btn" />
                 </div>
                 <div className="mk__scene">

@@ -119,17 +119,15 @@
       "slug": "hinode",
       "name": "Hinode",
       "kanji": "日の出",
+      "meaning": "amanecer",
       "order": 1,
       "featured": true,
       "sector": "Profesores y formación",
-      "tagline": "Para quien enseña y quiere que su web se recuerde.",
-      "headline": "Aprender es más divertido",
-      "description": "Una web de tinta y acuarela para profesores y escuelas: tu retrato sale como el sol entre montañas, los titulares se escriben a pincel y los pétalos caen mientras el alumno descubre tus clases.",
+      "tagline": "Una web pintada a mano para quien enseña.",
+      "headline": "Tu historia empieza aquí",
+      "description": "Montañas a tinta, un sol que sale entre ellas, ramas de cerezo que florecen y pétalos que caen mientras se baja por la página.",
       "longDescription": [
-        "Hinode («salida del sol») nace de un proyecto real: la web de una profesora de japonés nacida en Tokio. La idea era que la primera impresión no fuera una foto de stock y un botón, sino una escena: papel, niebla, cordilleras de tinta y un sol que es el propio retrato de quien enseña, asomando entre las montañas mientras dos ramas de cerezo florecen.",
-        "Detrás de la escena hay una página pensada para convertir. Explica el enfoque de las clases, muestra los deberes entre sesiones como pequeñas misiones, deja que el alumno simule su plan de 12 semanas según su nivel, presenta al profesor con su historia y cierra con una tabla de precios por paquetes, el plan más popular destacado y las condiciones de reserva y reembolso claras.",
-        "Todo el movimiento está cuidado al detalle: cinco planos con parallax que responden al scroll, al ratón y a la inclinación del móvil; kanji que se escriben con una máscara de cerdas de pincel; palabras destacadas con un marcador de pincel rosa y pétalos con física que esquivan el cursor. Y nada de eso pesa: imágenes en AVIF y WebP con carga progresiva, respeto al ahorro de datos y una versión tranquila para quien prefiere movimiento reducido.",
-        "Al adaptarla a tu proyecto, el retrato puede ser tu foto o tu producto, el rosa sakura pasa a ser tu color y los kanji se sustituyen por los símbolos que tengan sentido para ti. Brilla especialmente en idiomas, cultura japonesa, artes marciales, yoga, ceremonia del té, caligrafía o cerámica, pero funciona para cualquier profesional que enseñe."
+        "Una web pintada a mano para quien enseña. Montañas a tinta, un sol que sale entre ellas, ramas de cerezo que florecen y pétalos que caen mientras se baja por la página."
       ],
       "style": "Tinta, papel y sakura",
       "layout": "ink",
@@ -137,43 +135,109 @@
         "bg": "#FBFAF8",
         "ink": "#202020",
         "accent": "#AD352D",
-        "soft": "#DB5B7F"
+        "soft": "#D9477B"
       },
+      "mood": "Claro y sereno, con tinta china y acuarela sobre papel y acentos de sakura y bermellón.",
+      "colors": [
+        {
+          "name": "Papel",
+          "hex": "#fbfaf8"
+        },
+        {
+          "name": "Niebla",
+          "hex": "#e4e5e2"
+        },
+        {
+          "name": "Tinta",
+          "hex": "#202020"
+        },
+        {
+          "name": "Rubor",
+          "hex": "#fcebe4"
+        },
+        {
+          "name": "Sakura",
+          "hex": "#d9477b"
+        },
+        {
+          "name": "Bermellón",
+          "hex": "#ad352d"
+        }
+      ],
+      "fonts": [
+        {
+          "name": "Kanit",
+          "role": "Titulares, en mayúsculas grandes"
+        },
+        {
+          "name": "Playfair Display",
+          "role": "Palabras destacadas, en cursiva"
+        },
+        {
+          "name": "Poppins",
+          "role": "Texto"
+        },
+        {
+          "name": "Yuji Boku",
+          "role": "Kanji a pincel"
+        }
+      ],
+      "details": [
+        "Un sello rojo como logo",
+        "Botones que se rellenan con una pincelada",
+        "Tarjetas de esquinas rectas"
+      ],
+      "animations": [
+        "Portada con relieve en cinco capas que se mueven al bajar, con el ratón y al inclinar el móvil",
+        "Un retrato que sale como el sol entre las montañas",
+        "Kanji que se escriben trazo a trazo",
+        "Ramas de cerezo que florecen flor a flor",
+        "Pétalos con física, que esquivan el cursor o el dedo",
+        "Palabras que se deshacen en pétalos al pasar el ratón por encima"
+      ],
       "idealFor": [
         "Profesores de idiomas",
         "Clases particulares online",
-        "Coaches y mentores",
-        "Escuelas de artes japonesas"
+        "Academias pequeñas",
+        "Coaches y mentores"
       ],
-      "features": [
-        "Escena de portada en cinco planos con parallax de scroll, ratón e inclinación del móvil",
-        "Tu retrato o tu producto como el sol que sale entre las montañas",
-        "Kanji y titulares que se escriben a pincel",
-        "Pétalos con física que esquivan el cursor y siguen el gesto",
-        "Deberes entre clases presentados como misiones",
-        "Simulador interactivo del plan de 12 semanas por nivel",
-        "Tabla de precios por paquetes con ahorro y plan destacado",
-        "Condiciones de reserva, cambios y reembolsos",
-        "Imágenes AVIF y WebP con carga progresiva y miniatura borrosa",
-        "Movimiento reducido y navegación con teclado"
-      ],
+      "features": [],
       "pages": [
         "Portada",
-        "Enfoque",
-        "Deberes",
-        "Plan de estudio",
-        "Sobre ti",
-        "Precios",
-        "Condiciones",
-        "Pie y contacto"
+        "Banda de datos clave",
+        "Cinta animada",
+        "Sobre mí o sobre el proyecto, en tres tarjetas",
+        "Servicios",
+        "Plan de aprendizaje interactivo, con pestañas por nivel y un recorrido de 12 semanas",
+        "Presentación del profesor con fotos",
+        "Precios con plan destacado",
+        "Preguntas frecuentes en desplegables",
+        "Pie de página con llamada a la acción"
       ],
-      "previewUrl": "",
+      "tech": [
+        "Diseño adaptado a móvil, tablet y escritorio",
+        "Imágenes en AVIF/WebP con carga progresiva",
+        "Respeta «reducir movimiento» y el ahorro de datos",
+        "Accesible con teclado",
+        "Alojada en Cloudflare, con SSL y mantenimiento incluidos"
+      ],
+      "customization": [
+        "Tus textos",
+        "Tus fotos",
+        "Tu retrato como sol",
+        "Tus colores, si quieres cambiar la paleta",
+        "Tus precios y tu plan de estudios",
+        "Tus enlaces de reserva",
+        "Tu kanji o sello"
+      ],
+      "previewUrl": "https://hinode.blanch.cc",
+      "kitUrl": "https://hinode.blanch.cc/#kit",
       "image": "",
       "keywords": [
         "web para profesor de idiomas",
         "web profesor particular",
         "diseño web clases online",
-        "web para academia de japonés",
+        "web para academia",
         "diseño web estilo japonés"
       ]
     }

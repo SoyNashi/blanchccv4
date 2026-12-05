@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import Pic from "@/components/blanch/pic";
 import TemplateMock from "./template-mock";
-import { annualPerMonth, money, pricing, savingPct, templates } from "@/lib/templates";
+import { money, pricing, savingPct, templates } from "@/lib/templates";
 
 /** Sección de la home: una máquina expendedora de neón con la colección de diseños en alquiler. */
 export default function HomeVending() {
@@ -23,7 +23,7 @@ export default function HomeVending() {
         </p>
         <div className="vend__price">
           <p><b>{money(pricing.monthly.price)} €</b><span>/mes</span></p>
-          <p className="vend__price-alt">o {money(annualPerMonth)} €/mes en plan anual <em>−{savingPct} %</em></p>
+          <p className="vend__price-alt">o {money(pricing.annual.price)} €/año, {pricing.annual.badge} <em>−{savingPct} %</em></p>
           <p className="vend__price-setup">+ {money(pricing.setup.price)} € de personalización inicial · {pricing.taxNote}</p>
         </div>
         <Link className="vend__cta" href="/coleccion">Entrar en la colección <span aria-hidden="true">→</span></Link>

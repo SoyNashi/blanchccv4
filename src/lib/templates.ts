@@ -7,6 +7,8 @@ export type SiteTemplate = {
   slug: string;
   name: string;
   kanji: string;
+  /** Significado del nombre, p. ej. «amanecer». */
+  meaning?: string;
   order: number;
   featured?: boolean;
   sector: string;
@@ -19,7 +21,19 @@ export type SiteTemplate = {
   layout: TemplateLayout;
   palette: TemplatePalette;
   idealFor: string[];
-  features: string[];
+  features?: string[];
+  /** Ambiente del diseño en una frase. */
+  mood?: string;
+  colors?: { name: string; hex: string }[];
+  fonts?: { name: string; role: string }[];
+  /** Detalles de estilo (logo, botones, tarjetas…). */
+  details?: string[];
+  animations?: string[];
+  tech?: string[];
+  /** Qué se cambia al personalizar. */
+  customization?: string[];
+  /** Enlace a la sección de elementos / kit de diseño de la demo. */
+  kitUrl?: string;
   pages: string[];
   /** Enlace a la demo navegable. Vacío = «demo en preparación». */
   previewUrl?: string;
