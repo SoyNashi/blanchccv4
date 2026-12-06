@@ -243,6 +243,133 @@
         "web para academia",
         "diseño web estilo japonés"
       ]
+    },
+    {
+      "slug": "koma",
+      "name": "Koma",
+      "kanji": "コマ",
+      "meaning": "viñeta de manga",
+      "order": 2,
+      "featured": true,
+      "sector": "Cursos online y creadores",
+      "tagline": "Para quien vende un curso o una comunidad y quiere una web con energía de anime.",
+      "headline": "Dibuja tu primer manga",
+      "description": "Viñetas en diagonal, onomatopeyas que estallan y una máquina de tickets como tabla de precios.",
+      "longDescription": [
+        "Para quien vende un curso o una comunidad y quiere una web con energía de anime: viñetas en diagonal, onomatopeyas que estallan y una máquina de tickets como tabla de precios."
+      ],
+      "style": "Manga, neón y viñetas",
+      "layout": "split",
+      "palette": {
+        "bg": "#FFFBF2",
+        "ink": "#111111",
+        "accent": "#E3262B",
+        "soft": "#8CFF4F"
+      },
+      "mood": "Tinta sobre papel con rojo y lima neón, y acentos en amarillo de andén y gris de máquina.",
+      "colors": [
+        {
+          "name": "Tinta",
+          "hex": "#111111"
+        },
+        {
+          "name": "Papel",
+          "hex": "#FFFBF2"
+        },
+        {
+          "name": "Rojo",
+          "hex": "#E3262B"
+        },
+        {
+          "name": "Lima neón",
+          "hex": "#8CFF4F"
+        },
+        {
+          "name": "Amarillo de andén",
+          "hex": "#F2C200"
+        },
+        {
+          "name": "Gris de máquina",
+          "hex": "#C9C2B4"
+        }
+      ],
+      "fonts": [
+        {
+          "name": "Dela Gothic One",
+          "role": "Titulares, con contorno y sombra de cómic"
+        },
+        {
+          "name": "Zen Kaku Gothic New",
+          "role": "Texto"
+        },
+        {
+          "name": "DotGothic16",
+          "role": "Letreros LED"
+        }
+      ],
+      "details": [
+        "Tramado de puntos",
+        "Bocadillos",
+        "Sellos de estación",
+        "Texto vertical",
+        "Cartelas de capítulo («第一話», «第二話»…)"
+      ],
+      "animations": [
+        "Líneas de velocidad giratorias",
+        "Onomatopeyas en katakana que estallan: ドン, ズバッ, ゴゴゴ, バーン",
+        "Máquina de tickets: eliges plan, se ilumina y sale tu ticket"
+      ],
+      "idealFor": [
+        "Cursos online",
+        "Academias digitales",
+        "Creadores de contenido y YouTubers",
+        "Podcasts",
+        "Comunidades de pago",
+        "Clases de idiomas, dibujo o música"
+      ],
+      "features": [],
+      "pages": [
+        "Portada en viñetas con titular EN/日本語",
+        "Panel de salidas de estación",
+        "Problema y solución",
+        "Reparto",
+        "Curso en 4 pasos con recibo de extras",
+        "Precios como máquina de tickets de ramen",
+        "Reseñas en bocadillos",
+        "Noticias",
+        "FAQ en forma de chat",
+        "Sección de elementos",
+        "Pie de créditos tipo final de capítulo"
+      ],
+      "tech": [
+        "Sin imágenes obligatorias: los personajes y las miniaturas se hacen con tipografía y tramas, así que carga muy rápido",
+        "Todas las animaciones son CSS: se pausan fuera de pantalla y respetan «reducir movimiento»",
+        "El FAQ funciona sin JavaScript",
+        "Se adapta a móvil y escritorio",
+        "Alojada en Cloudflare, con SSL y mantenimiento incluidos"
+      ],
+      "customization": [
+        "Tus textos",
+        "Tu logo",
+        "Tus colores",
+        "Tu reparto",
+        "Tus planes y precios",
+        "Tus enlaces de pago",
+        "Tus onomatopeyas o frase vertical"
+      ],
+      "previewUrl": "https://koma.blanch.cc",
+      "kitUrl": "https://koma.blanch.cc/#kit",
+      "image": "/assets/coleccion/koma.webp",
+      "imageRatio": "1895 / 994",
+      "thumb": "/assets/coleccion/koma-960.webp",
+      "ogImage": "/assets/coleccion/koma-og.jpg",
+      "keywords": [
+        "web para curso online",
+        "web para creadores de contenido",
+        "web para comunidad de pago",
+        "web para academia online",
+        "diseño web estilo manga"
+      ]
     }
   ]
 }

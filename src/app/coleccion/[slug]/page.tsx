@@ -111,7 +111,7 @@ export default async function TemplatePage({ params }: { params: Promise<Params>
             <section aria-labelledby="sobre-title">
               <h2 id="sobre-title">Sobre {t.name}</h2>
               {t.longDescription.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
-              <p className="tpl-for"><b>Para quién:</b> {t.idealFor.join(", ").toLowerCase()}.</p>
+              <p className="tpl-for"><b>Para quién:</b> {t.idealFor.map((x) => x.charAt(0).toLowerCase() + x.slice(1)).join(", ")}.</p>
             </section>
 
             {(t.mood || t.colors?.length || t.fonts?.length) && (
